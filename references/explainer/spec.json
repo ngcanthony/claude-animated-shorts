@@ -1,0 +1,908 @@
+{
+ "_about": "Consensus values from 10 reference explainers (see STYLE_BIBLE.md). Sizes: Pct = % of frame height unless key ends in W. Frames at 30 fps. Source 1276x718; build 1920x1080 (x1.505).",
+ "format": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30,
+  "sourceW": 1276,
+  "sourceH": 718,
+  "durationSec": {
+   "median": 347,
+   "min": 261,
+   "max": 438
+  },
+  "vertical": {
+   "w": 1080,
+   "h": 1920,
+   "safe": {
+    "top": 0.12,
+    "bottom": 0.78,
+    "left": 0.06,
+    "right": 0.88
+   },
+   "captionBaselinePct": 74,
+   "captionCapHeightPct": 3.9,
+   "hudY": [
+    0.09,
+    0.13
+   ],
+   "glowRadiusW": 0.55,
+   "glowAspect": 1.6
+  }
+ },
+ "colors": {
+  "bg": "#000001",
+  "glow": {
+   "color": "#18223A",
+   "mid": "#0A1326",
+   "radius": 0.33,
+   "radiusUnit": "fraction of W to reach bg",
+   "aspect": 1.3,
+   "x": "subject",
+   "y": 0.39,
+   "falloff": "gaussian",
+   "sigmaW": 0.17
+  },
+  "guideLine": {
+   "color": "#FFFFFF",
+   "opacity": 0.18,
+   "px": 1
+  },
+  "char": {
+   "skin": "#DBD9DD",
+   "skinHighlight": "#F0EEF1",
+   "hatch": "#A6A5A9",
+   "line": "#0A0A10",
+   "linePct": 0.3,
+   "hair": "#040408",
+   "anatomyDesat": "#B7B5B9",
+   "wrongState": {
+    "saturation": 0,
+    "brightness": 0.55
+   },
+   "accentGarment": "OUR OWN colour (not blue/gold/red/purple/green)"
+  },
+  "chapterTriad": [
+   "#4CA5F6",
+   "#F5C23F",
+   "#A47BF5"
+  ],
+  "chapterAlt": {
+   "red": "#F94942",
+   "teal": "#54D2C6",
+   "orange": "#F08A3C",
+   "pink": "#DF7FA6",
+   "cyan": "#56B1CA",
+   "magenta": "#E77CA5",
+   "indigo": "#8B8AD6",
+   "amber": "#E0A34E",
+   "crimson": "#DB5D75"
+  },
+  "muscles": {
+   "brachialis": {
+    "accent": "#4CA5F6",
+    "fill": "#93C4F4"
+   },
+   "lats": {
+    "accent": "#4BA6F8",
+    "fill": "#84B4ED"
+   },
+   "back": {
+    "accent": "#4BA6F8",
+    "fill": "#93B9EF"
+   },
+   "sideDelt": {
+    "accent": "#4AA5F6",
+    "fill": "#A8D0FA"
+   },
+   "frontDelt": {
+    "accent": "#FAC23E",
+    "fill": "#F4CC9F"
+   },
+   "rearDelt": {
+    "accent": "#A47BF5",
+    "fill": "#BBA2F6"
+   },
+   "shoulders": {
+    "accent": "#AE8AF6",
+    "fill": "#B59BE5"
+   },
+   "biceps": {
+    "accent": "#F94942",
+    "fill": "#F88F8B",
+    "alt": "#E4BB4A"
+   },
+   "triceps": {
+    "accent": "#F5C23F",
+    "fill": "#F9E09E"
+   },
+   "forearms": {
+    "accent": "#DF7FA6",
+    "fill": "#E7A6C2",
+    "note": "no consensus; 08 teal #3FF0D0"
+   },
+   "chest": {
+    "accent": "#F5534B",
+    "fill": "#F39891"
+   },
+   "upperChest": {
+    "accent": "#F5C357",
+    "fill": "#F4CC9F"
+   },
+   "lowerChest": {
+    "accent": "#49A6FB",
+    "fill": "#B3D4F9"
+   },
+   "abs": {
+    "accent": "#56B1CA",
+    "fill": "#89E7F4",
+    "note": "no consensus; 08 pink #FB6EB3"
+   },
+   "glutes": {
+    "accent": "#E77CA5",
+    "fill": "outline"
+   },
+   "quads": {
+    "accent": "#8B8AD6",
+    "fill": "#AFB5F9"
+   },
+   "hamstrings": {
+    "accent": "#E0A34E",
+    "fill": "#F5D199"
+   },
+   "calves": {
+    "accent": "#DB5D75",
+    "fill": "#F6A6B3"
+   },
+   "traps": {
+    "accent": "#54D2C6",
+    "fill": "#A5EFE7"
+   },
+   "neck": {
+    "accent": "#BB8DFC",
+    "fill": "#D6C1EC"
+   }
+  },
+  "fillOpacity": [
+   0.6,
+   0.8
+  ],
+  "semantic": {
+   "good": "#2FD07E",
+   "goodBright": "#35F08C",
+   "bad": "#F23A52",
+   "badDeep": "#C0173E",
+   "time": "#94DCF4",
+   "info": "#49A6FB",
+   "neutral": "#FCFBFD",
+   "neutralGrey": "#8B8D96",
+   "mystery": "#9B70ED",
+   "effort": "#FF8A2A",
+   "gold": "#E8B33A",
+   "promo": "#72F03E",
+   "hudGlass": "#0A0C12"
+  },
+  "caption": {
+   "fill": "#FCFBFD",
+   "stroke": {
+    "color": "#0A0A0C",
+    "px": 2
+   },
+   "shadow": {
+    "color": "rgba(0,0,0,0.6)",
+    "dx": 3,
+    "dy": 3,
+    "blur": 5
+   },
+   "highlight": {
+    "negation": "#F94942",
+    "payoff": "#2FD07E",
+    "value": "#F9CC4A",
+    "hero": "#4CA5F6",
+    "concept": "#8CDCFC",
+    "mystery": "#A47AF5",
+    "muscle": "use chapter colour"
+   }
+  },
+  "glowPx": [
+   10,
+   30
+  ]
+ },
+ "type": {
+  "caption": {
+   "font": "Anton",
+   "capHeightPct": 6.8,
+   "baselinePct": 92.3,
+   "align": "center-prelaid",
+   "maxWidthW": 0.75,
+   "wordsPerChunk": [
+    3,
+    7
+   ],
+   "popFrames": 2,
+   "popFrom": {
+    "scale": 1.12,
+    "opacity": 0.5,
+    "blurPx": 2
+   },
+   "chunkExitFrames": 2,
+   "chunkExitOpacity": [
+    1,
+    0.4,
+    0
+   ],
+   "hookOnly": true,
+   "wordsPerSec": 3.1,
+   "syncOffsetFrames": 0
+  },
+  "label": {
+   "font": "Anton",
+   "capHeightPct": 3.8,
+   "underlinePx": 3,
+   "inFrames": 3,
+   "outFrames": 3,
+   "holdFrames": [
+    40,
+    120
+   ],
+   "secondLineDelay": [
+    8,
+    20
+   ]
+  },
+  "kicker": {
+   "font": "Oswald",
+   "weight": 500,
+   "capHeightPct": 2.5,
+   "tracking": 0.15,
+   "color": "#C4C5C8"
+  },
+  "pill": {
+   "font": "Anton",
+   "heightPct": 6.5,
+   "textCapPct": 3.0,
+   "radius": "h/2",
+   "borderPx": 2,
+   "borderColor": "#FFFFFF",
+   "textColor": "#000000",
+   "glowPx": 12,
+   "leaderPx": 2,
+   "dotPctW": 1.5
+  },
+  "statusPill": {
+   "radiusPx": 9,
+   "glowPx": 15,
+   "textColor": "#FFFFFF",
+   "sizePx": [
+    218,
+    65
+   ]
+  },
+  "title": {
+   "font": "Anton",
+   "capHeightPct": 16,
+   "range": [
+    12.8,
+    20
+   ],
+   "extrude": true,
+   "maxWidthW": 0.92,
+   "kickerCapPct": 3,
+   "underlinePct": 0.6
+  },
+  "chrome": {
+   "font": "Anton",
+   "gradient": [
+    "#E4E6EA",
+    "#7A7C80"
+   ],
+   "numeralCapPct": [
+    19,
+    60
+   ]
+  },
+  "app": {
+   "font": "Poppins",
+   "weight": 600,
+   "capHeightPct": 4.5,
+   "subCapPct": 2.8
+  }
+ },
+ "timing": {
+  "whipFrames": 10,
+  "whipCutAfterIndex": 3,
+  "whipDirection": "left",
+  "whipCurve": [
+   -0.01,
+   -0.04,
+   -0.12,
+   -0.28,
+   0.38,
+   0.23,
+   0.13,
+   0.06,
+   0.02,
+   0.0
+  ],
+  "whipBlurW": [
+   0.01,
+   0.03,
+   0.06,
+   0.09,
+   0.09,
+   0.06,
+   0.035,
+   0.015,
+   0.005,
+   0.0
+  ],
+  "whipOutScale": [
+   1.0,
+   1.02,
+   1.05,
+   1.1
+  ],
+  "whipLumaFlash": 1.15,
+  "pushIn": {
+   "frames": 45,
+   "from": 1.0,
+   "to": 1.25,
+   "range": [
+    1.16,
+    1.48
+   ],
+   "easing": "easeInOutSine",
+   "creepPerFrame": 0.0005,
+   "measured01": [
+    1.0,
+    1.0005,
+    1.0025,
+    1.006,
+    1.0095,
+    1.015,
+    1.02,
+    1.026,
+    1.035,
+    1.044,
+    1.056,
+    1.067,
+    1.081,
+    1.096,
+    1.111,
+    1.129,
+    1.146,
+    1.164,
+    1.182,
+    1.2,
+    1.217,
+    1.23,
+    1.242,
+    1.252,
+    1.26,
+    1.266,
+    1.273,
+    1.277,
+    1.282,
+    1.285,
+    1.287,
+    1.29,
+    1.292,
+    1.294,
+    1.295
+   ]
+  },
+  "drift": {
+   "perFrame": [
+    0.001,
+    0.003
+   ],
+   "easing": "linear"
+  },
+  "snapPush": {
+   "frames": 9,
+   "curve": [
+    1.0,
+    1.06,
+    1.17,
+    1.26,
+    1.33,
+    1.38,
+    1.43,
+    1.44,
+    1.45,
+    1.46
+   ],
+   "easing": "easeOutCubic"
+  },
+  "detailPush": {
+   "frames": 20,
+   "to": 2.0,
+   "easing": "easeOutQuad"
+  },
+  "zoomThrough": {
+   "frames": 8,
+   "perFrameFactor": [
+    1.01,
+    1.02,
+    1.04,
+    1.06,
+    1.1,
+    1.15,
+    1.23
+   ],
+   "blur": "radial",
+   "cutAtPeak": true
+  },
+  "titleSlam": {
+   "frames": 5,
+   "scaleCurve": [
+    1.35,
+    1.2,
+    1.08,
+    1.02,
+    1.0
+   ],
+   "bigScaleCurve": [
+    2.3,
+    1.6,
+    1.25,
+    1.05,
+    1.0
+   ],
+   "hBlurPx": [
+    40,
+    30,
+    18,
+    6,
+    0
+   ],
+   "holdFrames": 45,
+   "driftPxPerFrame": 0.5,
+   "plateDim": {
+    "brightness": 0.5,
+    "saturation": 0.2
+   },
+   "exit": "zoomThrough|smearLeft",
+   "smearLeftPxPerFrame": [
+    -45,
+    -219,
+    -695
+   ]
+  },
+  "chapterTitleBlock": {
+   "barAt": 0,
+   "kickerAt": 24,
+   "titleAt": 53,
+   "exitAt": 66,
+   "hudSwapLeadFrames": 2
+  },
+  "captionPop": {
+   "frames": 2,
+   "scale": [
+    1.12,
+    1.0
+   ],
+   "opacity": [
+    0.5,
+    1.0
+   ]
+  },
+  "pillPop": {
+   "leaderFrames": 3,
+   "growFrames": 4,
+   "scaleX": [
+    0.6,
+    0.88,
+    0.97,
+    1.0
+   ],
+   "opacity": [
+    0.5,
+    1,
+    1,
+    1
+   ],
+   "overshoot": 0,
+   "holdFrames": [
+    40,
+    120
+   ],
+   "outFrames": 3,
+   "stackGapFrames": [
+    20,
+    35
+   ]
+  },
+  "statusPop": {
+   "frames": 3,
+   "scale": [
+    1.22,
+    1.02,
+    1.0
+   ],
+   "bloomFrames": 1
+  },
+  "stamp": {
+   "frames": 4,
+   "scale": [
+    1.8,
+    1.55,
+    1.12,
+    1.0
+   ],
+   "opacity": [
+    0.4,
+    1,
+    1,
+    1
+   ],
+   "rotateDeg": -5,
+   "holdFrames": 30
+  },
+  "redX": {
+   "frames": 4,
+   "scale": [
+    1.9,
+    1.45,
+    1.1,
+    1.0
+   ],
+   "rotateDeg": [
+    20,
+    8,
+    2,
+    0
+   ],
+   "tint": {
+    "frames": 1,
+    "opacity": 0.12
+   },
+   "holdFrames": [
+    15,
+    55
+   ]
+  },
+  "check": {
+   "frames": 3,
+   "scale": [
+    0.5,
+    1.2,
+    1.0
+   ]
+  },
+  "highlightFill": {
+   "opacityKeys": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0.7
+    ],
+    [
+     15,
+     0.85
+    ]
+   ],
+   "blend": "multiply",
+   "featherPx": 8,
+   "stagedPartsGap": [
+    9,
+    12
+   ],
+   "outFrames": 3
+  },
+  "lightStreak": {
+   "frames": 12,
+   "yCurve": [
+    0.59,
+    0.65,
+    0.71,
+    0.77,
+    0.82,
+    0.86
+   ],
+   "corePct": 3,
+   "color": "#FFFFFF",
+   "halo": "#9CC8FF"
+  },
+  "outlineTrace": {
+   "frames": [
+    15,
+    25
+   ],
+   "strokePx": 4,
+   "glowPx": 10
+  },
+  "lightBar": {
+   "frames": 14,
+   "startX": 0.21,
+   "headX": [
+    0.29,
+    0.35,
+    0.44,
+    0.51,
+    0.57,
+    0.62,
+    0.68,
+    0.72,
+    0.76,
+    0.79,
+    0.81,
+    0.86,
+    0.9,
+    0.94
+   ],
+   "corePx": 10,
+   "glowPx": 35,
+   "holdFrames": 60,
+   "easing": "easeOutCubic"
+  },
+  "ringPulse": {
+   "frames": [
+    10,
+    15
+   ],
+   "rings": 3
+  },
+  "counter": {
+   "firstScale": [
+    0.3,
+    1.1,
+    1.0
+   ],
+   "xFrames": 2,
+   "secondScale": [
+    1.6,
+    1.25,
+    1.0
+   ],
+   "rollFramesPerTick": 3,
+   "holdFrames": [
+    45,
+    60
+   ],
+   "glintDelay": 30,
+   "spring": [
+    1.31,
+    1.29,
+    1.11,
+    0.98,
+    0.93,
+    0.94,
+    0.96,
+    0.98,
+    1.0
+   ]
+  },
+  "timerDial": {
+   "inScale": [
+    0,
+    0.35,
+    0.65,
+    0.9,
+    1.0
+   ],
+   "tickEvery": 30,
+   "tickPopFrames": 2
+  },
+  "hudSwap": {
+   "wipeFrames": 3,
+   "widthPx1276": [
+    78,
+    153,
+    241
+   ]
+  },
+  "cardFlip": {
+   "frames": 4,
+   "selectScale": [
+    1.0,
+    1.6
+   ],
+   "selectFrames": 10
+  },
+  "typewriterCharsPerFrame": 1,
+  "eventIntervalFrames": 12,
+  "eventIntervalMaxFrames": 45,
+  "shotMedianFrames": 97,
+  "shotP25Frames": 55,
+  "shotP75Frames": 165,
+  "cutsPer10s": {
+   "first30s": 3.2,
+   "chapters": 2.3,
+   "promo": 1.0,
+   "outro": 1.2
+  },
+  "captionWordGapFrames": [
+   6,
+   8
+  ]
+ },
+ "structure": {
+  "hookSec": 18.6,
+  "hookRange": [
+   3,
+   25
+  ],
+  "hookBeats": [
+   "claim",
+   "problem(rival in red)",
+   "mechanism N parts",
+   "numbered promise",
+   "open loop"
+  ],
+  "postHookSilenceFrames": [
+   6,
+   20
+  ],
+  "chapters": {
+   "consensus": 3,
+   "recommend": 5,
+   "range": [
+    3,
+    11
+   ],
+   "secEach": [
+    35,
+    70
+   ]
+  },
+  "chapterTemplate": [
+   {
+    "beat": "whip+titleCard",
+    "frames": [
+     45,
+     66
+    ]
+   },
+   {
+    "beat": "hudUpdate",
+    "frames": [
+     2,
+     4
+    ]
+   },
+   {
+    "beat": "zoomThroughToMuscle",
+    "frames": [
+     4,
+     12
+    ]
+   },
+   {
+    "beat": "anatomyWhy",
+    "sec": [
+     5,
+     20
+    ]
+   },
+   {
+    "beat": "exerciseReveal",
+    "sec": [
+     1,
+     3
+    ]
+   },
+   {
+    "beat": "setupCues",
+    "count": [
+     3,
+     6
+    ],
+    "secEach": [
+     2,
+     3
+    ]
+   },
+   {
+    "beat": "tempoOrRomArc",
+    "sec": [
+     2,
+     4
+    ]
+   },
+   {
+    "beat": "mistake",
+    "sec": [
+     5,
+     10
+    ]
+   },
+   {
+    "beat": "correction",
+    "sec": [
+     1,
+     2
+    ]
+   },
+   {
+    "beat": "doseCard",
+    "frames": [
+     45,
+     60
+    ]
+   },
+   {
+    "beat": "effortProgression",
+    "sec": [
+     3,
+     8
+    ]
+   },
+   {
+    "beat": "atHomeVariant",
+    "sec": [
+     4,
+     6
+    ]
+   },
+   {
+    "beat": "summary+whipOut",
+    "sec": [
+     1,
+     2
+    ]
+   }
+  ],
+  "openLoopPayoffPct": 63,
+  "promoAtPct": 50,
+  "promoSec": 12.8,
+  "promoRangePct": [
+   41,
+   54
+  ],
+  "recapAtPct": [
+   88,
+   95
+  ],
+  "recapSec": [
+   10,
+   25
+  ],
+  "ctaOrder": [
+   "app",
+   "subscribe",
+   "commentBait"
+  ],
+  "ctaSec": [
+   10,
+   15
+  ],
+  "endCardFrames": 146,
+  "fadeOut": false
+ },
+ "audio": {
+  "voMedianDb": -20,
+  "voP95Db": -12.5,
+  "bedDb": -38,
+  "bedOptional": true,
+  "sfxUnderVoDb": [
+   8,
+   12
+  ],
+  "whoosh": {
+   "onWhips": true,
+   "peakOffsetFromWhipStart": [
+    2,
+    4
+   ]
+  },
+  "impactOffsetFrames": [
+   0,
+   3
+  ],
+  "uiTickOffsetFrames": [
+   0,
+   1
+  ],
+  "cutsInVoGap": true,
+  "nextPhraseAfterCutFrames": [
+   2,
+   8
+  ],
+  "silenceDropDb": -90
+ }
+}

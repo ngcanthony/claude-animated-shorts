@@ -1,33 +1,35 @@
-# Claude Animated Shorts
+# Claude Fitness Shorts
 
-The free Claude skill from the video **"How to Make Viral Animated Shorts Using Claude (Full Workflow)"**.
+A Claude skill for animated fitness/anatomy explainers in the viral "dark anatomy" style: a greyscale ink-drawn
+character in a black void with a navy glow, colour-coded muscle fills, word-by-word hook captions, label and pill
+slams, 3D title slams, whip-pan transitions and a progress HUD. Everything is rendered in Remotion on your own machine.
 
-It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
-
-Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
+The style was measured frame by frame from the 10 most-viewed reels of one fitness channel (about 107,000 frames).
 
 ## What's inside
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |
-| `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
-| `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
-| `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
-| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
-| `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
-| `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
-| `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+| `SKILL.md` | The skill: pipeline, script formula, measured motion table, open decisions |
+| `templates/explainer/` | Remotion 2D template: captions, labels, pills, stamps, title slams, whips, HUD, counter, light bar, figure with muscle fills; landscape + vertical |
+| `references/explainer/STYLE_BIBLE.md` | Consolidated spec from the 10 references: script, pacing, camera, transitions, animations, type, colour, audio, what tracks views |
+| `references/explainer/spec.json` | The same numbers, machine-readable |
+| `references/explainer/breakdowns/` | One frame-by-frame breakdown per reference video |
+| `references/explainer/BRIEF.md` | The per-video analysis brief (for studying new references) |
+| `templates/scripts/ingest_refs.py` | Every-frame analysis of reference videos: stats, cuts, audio hits, contact sheets |
+| `templates/scripts/` | Side-by-side sheets, frame-by-frame QA of renders |
+| `templates/audio/` | Synthesized SFX, music and mix tools |
+| `templates/bridge/` + `SKILL_cartoon3d.md`, `references/STYLE_BIBLE.md`, `references/reports/`, `references/frames/`, `references/sheets/` | The previous skill: cartoon-3D story shorts (three.js + Remotion) and its references |
 
 ## Install
-1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
-2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
-3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
-
-Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
+1. Copy this folder to `~/.claude/skills/anatomy-explainer-short/`.
+2. You need Node and Remotion (`npm install` inside a copy of `templates/explainer/`), plus Python 3 (numpy, PIL) and
+   ffmpeg.
+3. In Claude Code, say: *"Use the explainer skill and make a video about …"*.
 
 ## Notes
-- Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
-- Story, characters and voice should always be your own. Use the references for the look, not the content.
+- The template's figure is a placeholder. Use your own character design: stills with per-muscle masks, plus animated
+  rep loops. See `templates/explainer/README.md`.
+- Story, character and voice should always be your own. Use the references for the look and structure, not the content.
 
 ## License
-The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
+The code and docs are MIT (see `LICENSE`). The reference material is included for style study only.

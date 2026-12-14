@@ -1,166 +1,122 @@
 ---
-name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+name: anatomy-explainer-short
+description: Make an animated fitness/anatomy explainer video in the viral "dark anatomy" style (a greyscale ink-drawn muscular character in a black void with a navy glow, colour-coded muscle fills, word-by-word hook captions, label and pill slams, 3D title slams, whip-pan transitions, a top-left progress HUD, mid-roll app promo and comment-bait end card), rendered in Remotion. Landscape 1920x1080 (as the references) or vertical 1080x1920. Use when the user asks for a fitness explainer, "muscle group" / "how to grow X" / "the hidden muscle" style video, an anatomy short like the reference reels, or says "use the explainer skill". For the older cartoon-3D story style see templates/bridge/SKILL_cartoon3d.md.
 ---
 
-# Cartoon 3D story short (three.js + Remotion)
+# Dark anatomy explainer (Remotion, 2D)
 
-Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.
-- Code: `src/videos/bridge/` of your Remotion project (composition `BridgeShort`, 1080x1920, 30 fps).
-- Script, voice and sound: `~/bridge-short/`.
-- Style research: `references/`.
+Measured from the 10 most-viewed reels of one fitness channel (10.1M → 313K views, 4-7 min each, about 107,000
+frames reviewed one by one). The research is in `references/explainer/`:
+- `STYLE_BIBLE.md`: the consolidated spec (script formula, pacing, camera, transitions, animation catalogue,
+  typography, colour, audio, what tracks views). Read it before writing a script.
+- `spec.json`: the same numbers, machine-readable.
+- `breakdowns/01-10.md`: per-video shot lists, hook scripts with frame timings, and measured animation curves.
 
-The style reference is a channel studied privately (`references/`: STYLE_BIBLE.md, reports/*.md, frames/).
-- Those videos are private study material. Never upload, publish or send them.
-- Never copy their scripts, characters or shots. Story, characters and voice are always OUR OWN.
-- Never say the channel's name in a voice-over or description.
-
-User rules that apply:
-- No captions or labels in the video.
-- English only.
-- Voice: one steady tone.
-- Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
-- Opus max verifies every check.
-- Save after every step.
-- "Just do it" once the script is approved.
+Rules about the reference material:
+- It is private study material. Never upload, publish or send the reference videos or frames.
+- Never copy their scripts, character or shots. The character design, story and voice are always OUR OWN.
+- Never say the channel's name in a voice-over, caption or description.
+- The app promo and end card advertise the user's own app, not the one in the references.
 
 ## Pipeline
-1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
-   - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
-   - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
-   - **Setting:** year, place, pride.
-   - **Action:** escalation over three or four beats, each a little bigger.
-   - **Snap:** the moment it breaks.
-   - **Deadpan double line:** "Luckily ... / Unluckily ...".
-   - **Explanation:** one physics idea through an everyday analogy (the kid on a swing).
-   - **Consequence:** the rule it created.
-   - **Callback twist:** the ending.
-   - Never describe on screen what the viewer already sees.
-3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
-   - Put them in the project folder, e.g. `~/bridge-short/voice/`.
-   - Hand-fix the word timings. Everything is timed to words.json.
-4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
-   - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
-   - `XFADE`: crossfades at place/time changes.
-   - `FLASH_AT`: a white flash after the hook.
-   - `CAMS`: per-shot keys `{f, dur?, cut?, s: f => {pos, look, fov, roll}}`.
-   - `KICKS`: impact flip-shakes.
-   - `DOF`/`dofAt`: lens blur per beat.
-   - `FOREGROUND`: near framing props.
-   - Every visual reaction lands 0-3 frames before its word.
-5. **World.**
-   - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
-   - `shade.ts`: two-tone shading and `untone()`.
-   - `build.ts`: town, houses and Kenney CC0 kit props, recoloured, with sight-line culling of anything blocking a camera.
-   - `paint.ts`: HD Canvas2D painted textures with seams painted in as dark tints.
-   - `world.ts`: sky shader, fog = horizon colour, river, per-frame posing, sun frozen per shot and camera-relative.
-6. **Characters.**
-   - `toon.ts`: the Canvas2D `Pen` drawing API, 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, face library.
-   - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. All billboards go on the `NOINK` layer.
-   - `cardshade.ts`: cards lit by the scene light, no emissive.
-7. **Post** (`Bridge.tsx` + `ink.ts` + `lensblur.ts` + `grade.ts`).
-   - Composer order: ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4).
-   - Every pixel parameter scales with output height / 1920.
-8. **Sound** (`~/bridge-short/audio/`: timeline.py, sfx_gen.py, sfx.py, music.py, instruments.py, dsp.py, mix.py).
-   - Event table → synthesized SFX plus an original score ducked under the voice.
-   - Output: mix.wav (48 kHz, exact length), stems and cues.md.
-   - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
-9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
-   - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
-   - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
-   - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
-10. **Final render.**
-    - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
-    - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
-    - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
-    - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+1. **Topic.** Pick a curiosity angle with a countable answer: "N parts of X", "the hidden muscle that…", "N fixes".
+   - More list items tracked with views (5+ chapters in the top 4 reels; n = 10, so treat it as indicative).
+   - Title it as a curiosity statement, not "How to…".
+   - Facts must be correct. Put the anatomy/exercise science source at the top of `SCRIPT.md`.
+2. **Script** at ~3.1 words/s (STYLE_BIBLE §2).
+   - **Hook, 0-19 s:** claim/belief hit → problem (the rival word in red) → "made of N parts" mechanism → numbered
+     promise → an open loop about one specific fact, paid off at ~60-65 % of runtime.
+   - **Silence:** 6-20 frames of true silence after the hook.
+   - **Chapters:** each 35-70 s, all on the same template:
+     1. HUD swap.
+     2. Title slam: "PART N / NAME".
+     3. Zoom into the muscle.
+     4. Anatomy "why": light sweep → fill → name pill.
+     5. Exercise card.
+     6. 3-6 setup cues.
+     7. Mistake (red X, desaturated figure) → fix (green ✓).
+     8. Dose card "3 × 8-12".
+     9. Optional at-home variant.
+   - **Mid-roll app promo** at ~50 % of runtime (~13 s), in the same visual language.
+   - **Ending:** recap that lights the colour code in chapter order → CTA (app, subscribe) → a comment-bait question
+     built from the colour code ("which one do you skip?") → 146-frame end card, no fade.
+3. **Voice** (Google Cloud Text-to-Speech; the channel voice is **en-US-Chirp3-HD-Achird**, a friendly young
+   American male):
+   `python3 templates/scripts/tts.py SCRIPT.md <project>/public/voice --project oval-terrain-452716-u7`
+   - Writes `voice.wav` and `words.json`. Achird has no SSML marks, so each sentence is synthesised separately and the
+     clips are joined with exact silences: 250 ms between sentences, `--para-pause` between paragraphs, N ms for
+     `[pause N]`. So sentence boundaries are exact. Speech-to-Text then places the words inside each sentence
+     (about ±1 word). `tts.json` shows `"timing": "stt"`.
+   - Look up shot timing by word, not by hard-coded frames (see `src/benchStory.ts`: `at("pinch")`,
+     `cutBefore("number")`), so re-narrating keeps the edit in sync.
+   - Neural2 voices give exact timings directly via SSML marks. `--voices` lists voices.
+   - In the script, `#` lines and `>` notes are not spoken, a blank line is a paragraph pause, and `[pause 400]` adds
+     a pause.
+   - The default `--rate 1.12` lands at ~3.0-3.3 words/s; the references run at 3.1.
+   - The Text-to-Speech and Speech-to-Text APIs are enabled on that project. Auth uses the gcloud login, or set
+     `GOOGLE_TTS_API_KEY`.
+   - In the story set `audio: "voice/voice.wav"`. Captions use `captionsFromWords(words, { until: hookEndFrame })`.
+   - Everything is timed to words.json: caption words pop on the syllable (0-frame lag), whips sit in the breaths.
+4. **Character (the user's own, rigged).** `templates/explainer/src/rig/` is a 2D skeletal rig of the user's
+   character: short black side-parted hair with an undercut, lean muscular build, black shorts, white trainers. The
+   design comes from their character sheet.
+   - In a shot use `{ kind: "rig", exercise: "squat", palette: "color" | "mono", repFrames?, highlights }`. He loops
+     one rep, and muscle highlights use the same names as `MUSCLE`.
+   - Side view (39): stand, squat, frontSquat, gobletSquat, lunge, bulgarianSplitSquat, deadlift, romanianDeadlift,
+     goodMorning, kettlebellSwing, hipThrust, gluteBridge, benchPress, inclineBenchPress, pushUp, dip, overheadPress,
+     pushPress, seatedDumbbellPress, lateralRaise, pullUp, chinUp, latPulldown, seatedCableRow, bentOverRow,
+     dumbbellRow, facePull, shrug, barbellCurl, dumbbellCurl, hammerCurl, skullCrusher, tricepsPushdown,
+     legExtension, lyingLegCurl, calfRaise, farmersCarry, plank, crunch.
+   - Front view (15): idleFront, lateralRaiseFront, frontRaiseFront, overheadPressFront, dbShoulderPressFront,
+     latPulldownFront, pullupFront, curlFront, hammerCurlFront, shrugFront, doubleBicepsFront, mostMuscularFront,
+     latSpreadFront, jumpingJackFront, squatFront.
+   - A new exercise is a `sample(p)` function in `exercises.ts` / `frontExercises.ts`. Write biomechanics: an
+     implement path, a hip/torso schedule and constraints (bar over mid-foot, feet planted, hands on the implement).
+     IK solves the limbs. Check it with the `RigSheet` composition at 4+ rep phases.
+   - Art lives in `rig/parts.ts` (side) and `rig/frontParts.ts` (front). Joints overlap, so any angle stays seamless.
+5. **Shot plan.**
+   - Copy `templates/explainer/` to a new project folder, then `npm install`.
+   - Write `src/<video>Story.ts` on the model of `demoStory.ts` and point `Root.tsx` at it:
+     - `captions = captionsFromWords(words, { until: hookEndFrame, keywords: {...} })`, hook only.
+     - `chapters` for the HUD.
+     - `shots`: dur, `in: "whip"`, camera, figures + highlights, overlays.
+   - Budget: a new visual event every ≤ 15 frames (median 12), never > 45 frames static. Median shot ~97 frames.
+   - Camera is never still: push ×1.25 over 45 f (easeInOutSine) on holds, ×1.45 snap push in 8 f on the
+     "problem" line.
+   - One colour per muscle/chapter on every element. Chapter 1 is blue `#4ca5f6`, then gold, then purple.
+     Red `#f23a52` means don't and green `#2fd07e` means do; never use either for a muscle.
+6. **Stills first.** Run `npx remotion still src/Root.tsx Explainer out/f.png --frame N` on a frame from each beat.
+   - Compare them side by side with reference frames: `python3 templates/scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
+7. **Render.**
+   - `npm run render` (1920x1080) or `npm run render:vertical` (1080x1920; captions move up to 70 % H to clear the
+     platform UI).
+   - Run frame-by-frame QA: `python3 templates/scripts/short_qa.py out/explainer.mp4 out/qa`.
+8. **Sound** (STYLE_BIBLE §10): dry voice-over at about −20 dB, no music bed or a very quiet one, whoosh on whips,
+   impact on title/stamp slams (0-3 f after), UI tick on pills, silence drop after the hook.
+   - The synth SFX tools in `templates/audio/` (sfx_gen.py, mix.py) can generate these.
 
-## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
-Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
-story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
-lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (from 5/3/4/5/4/7/4/6 at the start).
-- **Light presets** (`lights.ts`, sun camera-relative and frozen per shot):
-  - day: az 75 / el 48, lit [1.58,1.5,1.33], shade [.30,.29,.36], lift [.05,.06,.11] (cool tint ONLY in shade), sky
-    top #3e7fd2 → horizon #b8d0ec, fog = horizon, 25→300 m, uSat 1.08, ~15 % blue haze past 60 m.
-  - golden: az 6 / el 7 (backlit low sun), key toward #FFB36B ×1.5, violet-blue shade (facade ≈ #444380), sky
-    #ffc47c → #8a6f8a, peach fog only past 50 m, sun disc #ffcf9e + bloom, contact blobs + real card shadows.
-- **Albedos** (`paint.ts`/`build.ts`): muted brick / cream / ochre / terracotta houses with plinth, cornice, sills,
-  hoods, door step, chimney + pot, heights 7 / 8.4 / 9.8 m; warm grey/beige stone (saturation −35 % from "storybook");
-  ochre wood deck C* ~51-58 with near-black seams; iron dark and desaturated. Never lemon, never lavender lit faces.
-- **Ink** (`ink.ts`): #030303, 5.1 px near (6 m) → 3.3 px far (90 m) at 1080x1920, creases ×0.8 from 35°, depth
-  jumps from 1 %, fog tint 0.3 only far; character cards on layer `NOINK` (they carry their own plum ink).
-- **Lens** (`lensblur.ts` + `dofAt` in story.ts): cInf px at 1080: hook/river CU 15-16, close-ups 12-14, MS 10-12,
-  park 7, golden sway 5, wides/aerials 0. Focus on the eyes of the front row.
-- **Post** (`Bridge.tsx`): ink → lens pre → lens main → bloom (thr 1.0, int .5, 6 levels, radius .6) → NEUTRAL tone
-  map → grade; MSAA 4. Film grain exists but is OFF (reference measures no grain; it quadruples the file size).
-- **Characters** (`toon.ts`/`cast.ts`/`cardshade.ts`): bean heads h/w .94, plum ink #241726, eyes .26 W apart, no blush,
-  14 expressions; adults 3.5 head-heights; walk bob 5 %, lean 1-7°, planted 0.8 m stride; blinks 0.5-2.3 s; tight
-  contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
-- **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
-  flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+## Measured motion (all in `templates/explainer/src/spec.ts`)
+| Element | Timing |
+|---|---|
+| Caption word | 2 f: 112 % width / 50 % opacity / 2 px blur → 100 %. Anton, cap height 6.8 % H, baseline 92.3 % H, centred pre-laid line ≤ 75 % W, 3-7 words, 1-2 coloured words |
+| Whip (default transition) | 10 f, offsets as a fraction of W: −.01 −.04 −.12 −.28, cut, +.38 +.23 +.13 +.06 +.02 0; blur peaks at 9 % W; luma ×1.15 |
+| Title slam | 1.35 → 1.2 → 1.08 → 1.02 → 1.0 (big chapter slam: 2.3 → 1 with a horizontal smear); plate dims to 50 % with 20 % saturation; HUD swaps 2 f before |
+| Label | leader draws in 3 f, then text scaleX .60 → .88 → .97 → 1.0, no overshoot; hold 40-120 f; 3 f fade |
+| Status pill | 1.22 → 1.02 → 1.0 (2 f), soft bloom |
+| Red X / ✓ / stamp | X 1.9 → 1.0 with 20° → 0° in 4 f; ✓ 0.5 → 1.2 → 1.0; stamp 1.8 → 1.0 at −5° |
+| Muscle fill | wipe to 75 % in 1 f, opacity 0.70 creeping to 0.85 by frame 15, multiply blend, small white flash at the origin |
+| Light bar | head sweeps 0.21 → 0.94 W over 14 f (ease-out), holds ~60 f |
+| Background | `#000001` void, navy radial glow `#18223a` centre → black by r ≈ 0.33 W |
 
-## Look targets (measured from the reference; see references/reports/)
-- **Ink:**
-  - World lines: about 3 px at 1080 wide, near-black #0b0a0c, nearly constant with distance. Silhouettes, depth jumps and normal creases only. No line on wall/floor joins or the horizon. Character cards are never outlined by the world ink.
-  - Character ink: dark plum #201628-#2f1d28, thicker on the bottom/shadow side.
-- **Colour:**
-  - Day median luma ~.57. Non-ink p5 ~.23 (no crushed blacks). Lit chroma C* p90 ~55. Day sky top ~#5e93d9, horizon 1.28x brighter.
-  - Golden: peach horizon #ffd08a, violet-blue shadows (never brown), backlit sun.
-- **Depth:**
-  - DOF on about 1/3 of screen time (CU, MS, inserts), cInf 10-16 px at 1080, focus on the eyes. Establishing and wide shots stay sharp.
-  - Fog = horizon colour, 25→420 m day, 20→360 m golden.
-  - Bloom only on HDR emissives: threshold 1.0.
-- **Camera:**
-  - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
-  - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
-  - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
-- **Characters:**
-  - About 3.5 head-heights tall, legs 1.4 HH.
-  - Stick limbs about 0.055 of head width, ink-dot hands.
-  - Bean head (h/w ~0.93, narrower chin, pointier crown).
-  - No blush or eye highlights. Faces at brightness ~.93.
-  - Walk bob 3-7 %, lean 1-7°, planted feet.
-  - Blinks every 0.5-2.3 s, lasting 4 f.
+## Open decisions (the references disagree; pick per video)
+- Caption edge: 2 px stroke + shadow (default) or shadow only.
+- Biceps red or gold; side delts blue or gold.
+- Whip 6-8 f or 10 f.
+- Audible whooshes or near-silent.
+- Spotlight-with-mirror-floor variant (one reference) instead of the navy glow.
 
-## Look-match loop (how the bridge look was reached; reuse for any "make it look like X" pass)
-1. **Measure the reference first.** One analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md`. Shared brief: `compare/CONTEXT.md`. Reports are the source of truth for every agent after.
-2. **Sandboxes, one owner per file.** Copy the project folder to `src/videos/<name>_{cam,world,mat,char,post}` with entries `src/sandboxes/<n>/index.tsx` (same `index.tsx` as main, only the import path changed). Ownership used for the bridge:
-   - cam: story.ts (camera keys, cuts, kicks, DOF table, foreground props)
-   - world: world.ts, lights.ts, shade.ts, grade.ts (sun, sky, fog, river, colour, grade)
-   - mat: paint.ts, build.ts (painted textures, buildings, props)
-   - char: toon.ts, cast.ts, cardshade.ts (character drawing, posing, card lighting, fx cards)
-   - post: ink.ts, Bridge.tsx, lensblur.ts (outline pass, composer, lens blur, bloom)
-   Agents only edit their own files in their own sandbox and render stills with `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx node scripts/bridge-stills.mjs out/<name>/<n>/x_ <frames> 0.5`.
-3. **Merge** with `python scripts/bridge_merge.py [cam,world,mat,char,post]` (backs main up to `backup/bridge_<time>/`, copies owned files only). Then `npx tsc --noEmit` (filter to the project folder), then **re-sync every sandbox from main** (`cp -f src/videos/<name>/* src/videos/<name>_<n>/`) before the next round.
-4. **Verify** with a fresh Opus max agent: side-by-side sheets (`python scripts/sbs_sheet.py out.jpg --ours a b --ref r1 r2`), score each area out of 10 (colour day / golden, lighting, ink, textures, characters, depth, composition) plus a numbered fix list with frame numbers. Map each fix to the file owner and resume that owner's agent with SendMessage (keeps its context). Bridge scores: round 1 5/3/4/5/4/7/4/6 → round 2 5/4/5/6/4/7/6/6 → round 3 see notes.
-5. Contracts between owners live in exported constants (e.g. `NOINK` layer from ink.ts, `dofAt`/`FOREGROUND` from story.ts, `LIGHTS`/`LOOK` from lights.ts). Changing a contract means telling every owner that reads it.
-
-## Gotchas
-- Kenney nature-kit materials are teal: recolour them by material name in build.ts.
-- Cameras end up inside houses: the sight-line culler in build.ts/world.ts removes anything blocking any camera ray.
-- Ink in the same merged effect pass as DOF gets overwritten. Ink must be its own pass before the blur.
-- Pixel-sized post parameters must scale with resolution: stills are at 0.5, the final at 1.333. R3F clamps dpr to ≥ 1, so `--scale 0.5` stills still render a 1080x1920 buffer.
-- **Disk:** every Remotion bundle copies `public/` (~1.3 GB) into `the temp folder\remotion-webpack-bundle-*` and never deletes it. 60+ GB filled the system drive during the bridge passes and a render died with ENOSPC. Always render with `export TEMP='<big drive>/remotion-tmp' TMP='<big drive>/remotion-tmp'` (bridge-stills.mjs sets it itself) and ask the user before deleting old bundle folders in the shared the temp folder (auto mode blocks the sweep). <big drive>/remotion-tmp fills too (~500 folders / 110 GB after the 4 bridge rounds): when a project is finished and nothing is rendering, delete its `remotion-webpack-bundle-*` and `puppeteer_dev_chrome_profile-*` folders there.
-- In JS strings write `"<big drive>/remotion-tmp"`, never `"<big drive>\remotion-tmp"` (`\r` becomes a carriage return).
-- Remotion writes a silent audio track: mux with `-map 0:v:0 -map 1:a:0`.
-- Sub-agents can't write report files in this harness: ask them for a ≤150-word final message and save it yourself to `out/<name>/<n>/REPORT.md`.
-- Scratch `.ts` files inside `out/` break `tsc`: name them `.txt`.
-- 2K renders run ~4 fps (≈10 min for 67 s). Stills at 0.5 take 3-8 s each after a ~40 s bundle.
-- Film grain at 2.5 % made the 2K file 910 MB instead of ~250 MB and will turn to mush on YouTube; the reference has none. Keep it off.
-
-## Readability traps the verifier caught (check every new prop/shot for these)
-- **A swing drawn as one rope that disappears behind the kid reads as a HANGING.** Always two ropes to a wide plank
-  with the kid between them (`swingKid` in toon.ts), and a frame whose legs clear the arc (A-frame at each end).
-- Props or flotsam closer than ~2 m to a lens become huge cut-off blobs at the frame edge. When a camera moves, re-check
-  every prop near its new position (the river cameras moved into the floating hats).
-- A foreground bush cut by the frame edge reads as a "green ball"; a foreground prop must be recognisable or gone.
-- Flags: red + yellow star/diamond reads as Vietnam's. Use a period-correct flag (St George's cross for England 1831).
-- Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
-- Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
-- Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
-- Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+## Studying new references
+`python3 -E templates/scripts/ingest_refs.py <reels_dir> <out_dir> views.csv --per 120 --tw 150` decodes every frame
+and writes per-frame luma/saturation/motion/audio stats, cuts and audio hits, plus 4 s contact sheets with frame
+numbers. Then run one agent per video with `references/explainer/BRIEF.md` (the brief used for `references/explainer/breakdowns/`): shot list,
+camera, animation curves, colours, typography and audio sync, with measured per-frame numbers.

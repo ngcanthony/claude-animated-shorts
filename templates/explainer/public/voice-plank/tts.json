@@ -1,0 +1,11 @@
+{
+ "voice": "en-US-Chirp3-HD-Achird",
+ "language": "en-US",
+ "rate": 1.12,
+ "timing": "stt",
+ "duration_s": 27.99,
+ "words": 93,
+ "words_per_s": 3.32,
+ "sentences": 16,
+ "stt_matched": "73/93"
+}
