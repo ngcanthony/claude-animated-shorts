@@ -1,11 +1,14 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { T, at, clamp01, ease } from "./spec";
-import { Background, useLook } from "./Look";
+import { useLook } from "./Look";
 import { Figure } from "./Figure";
 import { Overlays, titleUp } from "./Overlays";
 import { Captions, Hud } from "./Captions";
 import type { Camera, Overlay, Shot, Story } from "./types";
+import { M } from "./Theme";
+import { MeadowDefs } from "./meadow/Paint";
+import { MeadowBackground, MeadowWash, Motes } from "./meadow/Stage";
 
 export const storyFrames = (s: Story) => s.shots.reduce((a, b) => a + b.dur, 0);
 
@@ -110,20 +113,6 @@ const trackCss = (t: Track) => `translate(${t.tx}px, ${t.ty}px) scale(${t.S})`;
 const zoomExit = (shot: Shot, next: Shot | undefined) =>
   shot.exit === "zoom" || (!!next && next.in !== "whip" && (shot.overlays ?? []).some((o) => o.type === "title" && o.out >= shot.dur - 12));
 
-// Stage wash: radial glow of the chapter colour behind the subject; black corners stay black.
-const Wash: React.FC<{ color: string; at: [number, number]; strength: number }> = ({ color, at: [x, y], strength }) => {
-  const f = useCurrentFrame();
-  const L = useLook();
-  const r = 0.42 * Math.max(L.W, L.H) * (1 + 0.04 * Math.sin((2 * Math.PI * f) / 120));
-  const hex = (a: number) => Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, "0");
-  const c6 = color.length === 4 ? `#${color[1]}${color[1]}${color[2]}${color[2]}${color[3]}${color[3]}` : color.slice(0, 7);
-  return (
-    <AbsoluteFill style={{
-      background: `radial-gradient(${r}px ${r * 0.8}px at ${x * 100}% ${y * 100}%, ${c6}${hex(strength)} 0%, ${c6}${hex(strength * 0.55)} 35%, ${c6}${hex(strength * 0.15)} 70%, ${c6}00 100%)`,
-    }} />
-  );
-};
-
 // Overlays (labels, pills, titles...) are screen-space: they ride the whip but not the camera move, so give label
 // leader targets in screen coordinates for the framed shot.
 // Whip transition (the workhorse, ~70 % of scene changes): the outgoing shot accelerates left for 5 frames with blur and a
@@ -157,10 +146,12 @@ const ShotView: React.FC<{ shot: Shot; next?: Shot; index?: number; chapterColor
   const w = whip(shot, next, f, L.W);
   const zoomIn = shot.in === "zoom" && f < 6 ? 1.25 - 0.25 * ease.outQuad(f / 6) : 1;
   const dim = titleUp(shot.overlays, f) ? T.titleDim : 1;
+  // a title softens the plate to a warm sepia
+  const plateFilter = dim < 1 ? "brightness(0.86) sepia(0.35) saturate(0.75) blur(1.5px)" : "none";
   const ghosts = w.blur > 4 ? [0.35, 0.2, 0.1] : [];
   const world = (dxExtra: number, alpha: number, key: string) => (
     <AbsoluteFill key={key} style={{ opacity: alpha, transform: `translateX(${w.dx + dxExtra}px) scale(${zoomIn})` }}>
-      <AbsoluteFill style={{ transform: `${track} ${camera(shot.camera, f, L.W, L.H)}`, filter: `brightness(${dim}) saturate(${dim < 1 ? 0.2 : 1})` }}>
+      <AbsoluteFill style={{ transform: `${track} ${camera(shot.camera, f, L.W, L.H)}`, filter: plateFilter }}>
         {(shot.figures ?? []).map((fs, i) => <Figure key={i} spec={fs} />)}
       </AbsoluteFill>
     </AbsoluteFill>
@@ -168,8 +159,8 @@ const ShotView: React.FC<{ shot: Shot; next?: Shot; index?: number; chapterColor
   return (
     <AbsoluteFill style={{ filter: `brightness(${w.bright})${w.blur > 0.5 ? ` blur(${Math.min(w.blur * 0.06, 14)}px)` : ""}${ztS > 1.015 ? ` blur(${(ztS - 1) * 20}px)` : ""}`,
       transform: ztS !== 1 ? `scale(${ztS})` : undefined }}>
-      <Background {...shot.glow} />
-      {washCol && <Wash color={washCol} at={shot.washAt ?? [shot.glow?.x ?? 0.5, 0.45]} strength={(shot.washStrength ?? 0.28) * dim} />}
+      <MeadowBackground bg={shot.bg} x={shot.glow?.x} y={shot.glow?.y} />
+      {washCol && <MeadowWash color={washCol} at={shot.washAt ?? [shot.glow?.x ?? 0.5, 0.45]} strength={(shot.washStrength ?? 0.28) * (dim < 1 ? 0.6 : 1)} />}
       {ghosts.map((a, i) => world((i + 1) * w.blur * 0.33 * (w.dx < 0 ? 1 : -1) * -1, a, `g${i}`))}
       {world(0, 1, "main")}
       {/* character-free (props-only) shots: the props ride the camera track, so they never sit frozen */}
@@ -180,10 +171,42 @@ const ShotView: React.FC<{ shot: Shot; next?: Shot; index?: number; chapterColor
   );
 };
 
+// Global frame windows where a title, big number, card or headline is on screen: in portrait the caption yields to it
+// (measured: one text focus at a time, captions off ~25 % of frames).
+const yieldWindows = (story: Story): [number, number][] => {
+  const out: [number, number][] = [];
+  let from = 0;
+  for (const s of story.shots) {
+    for (const o of s.overlays ?? []) {
+      const a = (o as { at: number }).at;
+      let b: number | undefined;
+      if (o.type === "title") b = o.out;
+      else if (o.type === "bignum") b = o.until ?? a + (o.dur ?? 120);
+      else if (o.type === "card") b = o.out ?? a + 90;
+      else if (o.type === "headline") b = s.dur;
+      if (b !== undefined) out.push([from + a, from + Math.min(b, s.dur)]);
+    }
+    // an angle readout is a number the voice is saying: the caption steps aside while it sweeps and lands, ~1 s
+    // after the verdict (measured: the references hide the caption while a protractor or a big number shows)
+    for (const fig of s.figures ?? []) {
+      for (const g of ("guides" in fig ? fig.guides : undefined) ?? []) {
+        if (g.type !== "angle" || !g.label || g.yieldCaption === false) continue;
+        const end = (g.toneAt ?? g.at + 4 + (g.sweep ?? 14)) + 24;
+        out.push([from + g.at, from + Math.min(g.out ?? end, end, s.dur)]);
+      }
+    }
+    from += s.dur;
+  }
+  return out;
+};
+
 export const Explainer: React.FC<{ story: Story }> = ({ story }) => {
+  const L = useLook();
+  const mute = (story.captionsYield ?? L.vertical) ? yieldWindows(story) : [];
   let from = 0;
   return (
-    <AbsoluteFill style={{ background: "#000001" }}>
+    <AbsoluteFill style={{ background: M.paper }}>
+      <MeadowDefs />
       {story.shots.map((s, i) => {
         const el = (
           <Sequence key={s.id} from={from} durationInFrames={s.dur} name={s.id}>
@@ -195,8 +218,9 @@ export const Explainer: React.FC<{ story: Story }> = ({ story }) => {
         return el;
       })}
       {story.audio && <Audio src={staticFile(story.audio)} />}
-      <Hud chapters={story.chapters ?? []} from={story.hudFrom} openLoop={story.openLoop} />
-      <Captions lines={story.captions} />
+      {story.motes !== false && <Motes />}
+      <Hud chapters={story.chapters ?? []} from={story.hudFrom} until={story.hudUntil} openLoop={story.openLoop} />
+      <Captions lines={story.captions} mute={mute} />
     </AbsoluteFill>
   );
 };

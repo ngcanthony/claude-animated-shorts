@@ -1,0 +1,687 @@
+[
+{
+"word": "Bench",
+"start": 0.1,
+"end": 0.393
+},
+{
+"word": "press",
+"start": 0.393,
+"end": 0.687
+},
+{
+"word": "stuck?",
+"start": 0.687,
+"end": 0.98
+},
+{
+"word": "Before",
+"start": 1.52,
+"end": 1.778
+},
+{
+"word": "you",
+"start": 1.778,
+"end": 1.933
+},
+{
+"word": "add",
+"start": 1.933,
+"end": 2.088
+},
+{
+"word": "more",
+"start": 2.088,
+"end": 2.277
+},
+{
+"word": "chest",
+"start": 2.277,
+"end": 2.501
+},
+{
+"word": "work,",
+"start": 2.501,
+"end": 2.69
+},
+{
+"word": "check",
+"start": 2.97,
+"end": 3.11
+},
+{
+"word": "these",
+"start": 3.24,
+"end": 3.46
+},
+{
+"word": "three",
+"start": 3.57,
+"end": 3.886
+},
+{
+"word": "things.",
+"start": 3.886,
+"end": 4.25
+},
+{
+"word": "Number",
+"start": 4.6,
+"end": 4.975
+},
+{
+"word": "one,",
+"start": 4.975,
+"end": 5.2
+},
+{
+"word": "your",
+"start": 5.48,
+"end": 5.802
+},
+{
+"word": "elbows.",
+"start": 5.802,
+"end": 6.24
+},
+{
+"word": "Flared",
+"start": 6.75,
+"end": 7.043
+},
+{
+"word": "straight",
+"start": 7.043,
+"end": 7.414
+},
+{
+"word": "out,",
+"start": 7.414,
+"end": 7.59
+},
+{
+"word": "they",
+"start": 7.72,
+"end": 7.897
+},
+{
+"word": "load",
+"start": 7.897,
+"end": 8.075
+},
+{
+"word": "your",
+"start": 8.075,
+"end": 8.252
+},
+{
+"word": "shoulder",
+"start": 8.252,
+"end": 8.558
+},
+{
+"word": "joint",
+"start": 8.558,
+"end": 8.768
+},
+{
+"word": "harder.",
+"start": 8.768,
+"end": 9.01
+},
+{
+"word": "Tuck",
+"start": 9.1,
+"end": 9.48
+},
+{
+"word": "them",
+"start": 9.93,
+"end": 10.164
+},
+{
+"word": "to",
+"start": 10.164,
+"end": 10.313
+},
+{
+"word": "about",
+"start": 10.313,
+"end": 10.59
+},
+{
+"word": "forty-five",
+"start": 10.7,
+"end": 11.15
+},
+{
+"word": "to",
+"start": 11.15,
+"end": 11.301
+},
+{
+"word": "seventy",
+"start": 11.301,
+"end": 11.665
+},
+{
+"word": "degrees.",
+"start": 11.665,
+"end": 12.03
+},
+{
+"word": "Number",
+"start": 12.51,
+"end": 12.86
+},
+{
+"word": "two,",
+"start": 12.86,
+"end": 13.07
+},
+{
+"word": "the",
+"start": 13.18,
+"end": 13.357
+},
+{
+"word": "bar",
+"start": 13.357,
+"end": 13.534
+},
+{
+"word": "path.",
+"start": 13.534,
+"end": 13.75
+},
+{
+"word": "For",
+"start": 14.32,
+"end": 14.5
+},
+{
+"word": "most",
+"start": 14.5,
+"end": 14.72
+},
+{
+"word": "lifters,",
+"start": 14.72,
+"end": 15.06
+},
+{
+"word": "it's",
+"start": 15.06,
+"end": 15.24
+},
+{
+"word": "not",
+"start": 15.24,
+"end": 15.42
+},
+{
+"word": "straight",
+"start": 15.42,
+"end": 15.8
+},
+{
+"word": "up",
+"start": 15.8,
+"end": 15.94
+},
+{
+"word": "and",
+"start": 15.94,
+"end": 16.12
+},
+{
+"word": "down.",
+"start": 16.12,
+"end": 16.34
+},
+{
+"word": "Lower",
+"start": 16.87,
+"end": 17.179
+},
+{
+"word": "it",
+"start": 17.179,
+"end": 17.345
+},
+{
+"word": "to",
+"start": 17.345,
+"end": 17.511
+},
+{
+"word": "your",
+"start": 17.511,
+"end": 17.773
+},
+{
+"word": "lower",
+"start": 17.773,
+"end": 18.081
+},
+{
+"word": "chest,",
+"start": 18.081,
+"end": 18.39
+},
+{
+"word": "then",
+"start": 18.49,
+"end": 18.669
+},
+{
+"word": "press",
+"start": 18.669,
+"end": 18.882
+},
+{
+"word": "it",
+"start": 18.882,
+"end": 18.996
+},
+{
+"word": "up",
+"start": 18.996,
+"end": 19.11
+},
+{
+"word": "and",
+"start": 19.22,
+"end": 19.36
+},
+{
+"word": "back",
+"start": 19.5,
+"end": 19.893
+},
+{
+"word": "over",
+"start": 19.893,
+"end": 20.287
+},
+{
+"word": "your",
+"start": 20.287,
+"end": 20.68
+},
+{
+"word": "shoulders.",
+"start": 20.78,
+"end": 20.87
+},
+{
+"word": "Number",
+"start": 21.21,
+"end": 21.529
+},
+{
+"word": "three",
+"start": 21.529,
+"end": 21.806
+},
+{
+"word": "isn't",
+"start": 21.806,
+"end": 22.04
+},
+{
+"word": "in",
+"start": 22.15,
+"end": 22.292
+},
+{
+"word": "your",
+"start": 22.292,
+"end": 22.514
+},
+{
+"word": "upper",
+"start": 22.514,
+"end": 22.777
+},
+{
+"word": "body.",
+"start": 22.777,
+"end": 23.0
+},
+{
+"word": "It's",
+"start": 23.54,
+"end": 23.726
+},
+{
+"word": "your",
+"start": 23.726,
+"end": 23.953
+},
+{
+"word": "legs.",
+"start": 23.953,
+"end": 24.18
+},
+{
+"word": "Plant",
+"start": 24.65,
+"end": 24.807
+},
+{
+"word": "your",
+"start": 24.807,
+"end": 24.94
+},
+{
+"word": "feet",
+"start": 25.06,
+"end": 25.227
+},
+{
+"word": "and",
+"start": 25.227,
+"end": 25.363
+},
+{
+"word": "drive",
+"start": 25.363,
+"end": 25.56
+},
+{
+"word": "through",
+"start": 25.56,
+"end": 25.817
+},
+{
+"word": "the",
+"start": 25.817,
+"end": 25.953
+},
+{
+"word": "floor,",
+"start": 25.953,
+"end": 26.15
+},
+{
+"word": "butt",
+"start": 26.25,
+"end": 26.57
+},
+{
+"word": "on",
+"start": 26.89,
+"end": 27.02
+},
+{
+"word": "the",
+"start": 27.2,
+"end": 27.433
+},
+{
+"word": "bench.",
+"start": 27.433,
+"end": 27.77
+},
+{
+"word": "It",
+"start": 28.16,
+"end": 28.32
+},
+{
+"word": "gives",
+"start": 28.32,
+"end": 28.616
+},
+{
+"word": "your",
+"start": 28.616,
+"end": 28.867
+},
+{
+"word": "press",
+"start": 28.867,
+"end": 29.163
+},
+{
+"word": "a",
+"start": 29.163,
+"end": 29.277
+},
+{
+"word": "stable",
+"start": 29.277,
+"end": 29.619
+},
+{
+"word": "base.",
+"start": 29.619,
+"end": 29.87
+},
+{
+"word": "Elbows",
+"start": 30.22,
+"end": 30.89
+},
+{
+"word": "tucked,",
+"start": 30.99,
+"end": 31.01
+},
+{
+"word": "bar",
+"start": 31.17,
+"end": 31.555
+},
+{
+"word": "low,",
+"start": 31.555,
+"end": 31.94
+},
+{
+"word": "feet",
+"start": 32.26,
+"end": 32.346
+},
+{
+"word": "driving.",
+"start": 32.346,
+"end": 32.48
+},
+{
+"word": "Fix",
+"start": 32.62,
+"end": 33.19
+},
+{
+"word": "those,",
+"start": 33.78,
+"end": 34.36
+},
+{
+"word": "and",
+"start": 34.45,
+"end": 34.604
+},
+{
+"word": "the",
+"start": 34.604,
+"end": 34.759
+},
+{
+"word": "bar",
+"start": 34.759,
+"end": 34.913
+},
+{
+"word": "may",
+"start": 34.913,
+"end": 35.067
+},
+{
+"word": "start",
+"start": 35.067,
+"end": 35.29
+},
+{
+"word": "moving",
+"start": 35.29,
+"end": 35.547
+},
+{
+"word": "again.",
+"start": 35.547,
+"end": 35.77
+},
+{
+"word": "The",
+"start": 36.3,
+"end": 36.471
+},
+{
+"word": "hard",
+"start": 36.471,
+"end": 36.681
+},
+{
+"word": "part",
+"start": 36.681,
+"end": 36.89
+},
+{
+"word": "is",
+"start": 36.89,
+"end": 37.023
+},
+{
+"word": "remembering",
+"start": 37.023,
+"end": 37.499
+},
+{
+"word": "last",
+"start": 37.499,
+"end": 37.709
+},
+{
+"word": "week's",
+"start": 37.709,
+"end": 37.956
+},
+{
+"word": "numbers.",
+"start": 37.956,
+"end": 38.28
+},
+{
+"word": "So",
+"start": 38.38,
+"end": 38.51
+},
+{
+"word": "I",
+"start": 38.94,
+"end": 38.992
+},
+{
+"word": "built",
+"start": 38.992,
+"end": 39.127
+},
+{
+"word": "an",
+"start": 39.127,
+"end": 39.199
+},
+{
+"word": "app",
+"start": 39.199,
+"end": 39.293
+},
+{
+"word": "for",
+"start": 39.293,
+"end": 39.386
+},
+{
+"word": "that:",
+"start": 39.386,
+"end": 39.5
+},
+{
+"word": "Gym",
+"start": 39.61,
+"end": 39.725
+},
+{
+"word": "Day.",
+"start": 39.725,
+"end": 39.84
+},
+{
+"word": "It's",
+"start": 40.27,
+"end": 40.77
+},
+{
+"word": "free.",
+"start": 41.23,
+"end": 41.33
+},
+{
+"word": "Log",
+"start": 41.43,
+"end": 41.64
+},
+{
+"word": "every",
+"start": 42.11,
+"end": 42.63
+},
+{
+"word": "set,",
+"start": 42.63,
+"end": 42.99
+},
+{
+"word": "and",
+"start": 43.2,
+"end": 43.381
+},
+{
+"word": "it",
+"start": 43.381,
+"end": 43.522
+},
+{
+"word": "shows",
+"start": 43.522,
+"end": 43.784
+},
+{
+"word": "you",
+"start": 43.784,
+"end": 43.966
+},
+{
+"word": "the",
+"start": 43.966,
+"end": 44.147
+},
+{
+"word": "number",
+"start": 44.147,
+"end": 44.449
+},
+{
+"word": "to",
+"start": 44.449,
+"end": 44.59
+},
+{
+"word": "beat.",
+"start": 44.75,
+"end": 44.77
+}
+]

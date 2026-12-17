@@ -1,4 +1,4 @@
-# Own small DSP kit for "The Bridge That Fell for a Song" soundtrack (numpy + scipy only, no third-party audio code):
+# Own small DSP kit used by templates/scripts/explainer_mix.py (numpy + scipy only, no third-party audio code):
 # filters, noise colours, envelopes, STFT spectral shaping, modal / additive helpers, stereo placement,
 # synthetic reverb impulse responses, BS.1770-4 loudness (integrated / momentary / short-term / LRA), true peak,
 # 16/24-bit WAV read/write.

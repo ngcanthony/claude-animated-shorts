@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Add mask anchors and bounding boxes to an ink.json (explainer template art index).
+"""Add mask anchors and bounding boxes to art.json (the explainer template art index).
 
-For every entry {src, masks: {name: path}, aspect} in ink.json this adds:
+For every entry {src, masks: {name: path}, aspect} in art.json this adds:
   anchors: {mask: [cx, cy, area]}   centroid and total covered area of the mask, normalized to the image (0..1).
                                     For a two-sided mask (both delts) the centroid is that of the BIGGEST blob
                                     (ties within 15 %: the blob on the viewer's right), so a ring lands on muscle.
@@ -12,7 +12,7 @@ For every entry {src, masks: {name: path}, aspect} in ink.json this adds:
 Figure.tsx uses these for framing presets (focus on a muscle), callouts (ring on the muscle) and the
 head/shoulder heuristics of the "cu" / "waist" presets. Re-run after adding art or masks:
 
-  python3 -E templates/scripts/mask_anchors.py templates/explainer/public/ink/ink.json
+  python3 -E templates/scripts/mask_anchors.py templates/explainer/public/meadow/art.json
 """
 import json
 import os
@@ -75,4 +75,4 @@ def main(index):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "templates/explainer/public/ink/ink.json")
+    main(sys.argv[1] if len(sys.argv) > 1 else "templates/explainer/public/meadow/art.json")

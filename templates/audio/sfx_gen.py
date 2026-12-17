@@ -1,4 +1,5 @@
-# Procedural sound effects for the bridge short (own numpy synthesis): marching boots on planks, deck flex + plank
+# Procedural sound effects (own numpy synthesis), used by explainer_mix.py for whooshes, impacts and ticks.
+# Written for an earlier story short, so it also has: marching boots on planks, deck flex + plank
 # creaks, chain rattle and groan, bolt strain, metal snap/ping, chain whip, timber tearing, wood crack, big splash,
 # droplets, river water, formant-synthesized crowd voices (oofs, whoa, murmur, hurrah) + applause, birds, crickets,
 # breeze, swing squeaks, pushes, hammer on a sign, strolling footsteps, whooshes.

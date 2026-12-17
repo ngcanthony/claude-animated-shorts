@@ -1,0 +1,2 @@
+# Gym Day promo (voice C marks: CAPS = stress, [short pause] = beat). Narrate: python3 -E templates/scripts/gemini_tts.py <this file> <out dir>
+The hard part? [short pause] REMEMBERING what you lifted last week. So I use GYM DAY. It's FREE. Log EVERY set, and it shows you the NUMBER to beat. Add ONE rep, and watch your lifts CLIMB, week after week.

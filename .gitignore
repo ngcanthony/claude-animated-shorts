@@ -1,0 +1,25 @@
+__pycache__/
+node_modules/
+.next/
+dist/
+out/
+out-daily/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# private reference material: never committed (study notes and frames of other creators' videos)
+references/explainer/breakdowns/
+references/ghibli/
+references/frames/
+references/sheets/
+references/reports/
+references/**/*.mp4
+references/**/*.mov
+
+# stray working images at the repo root
+/*.png
+/*.webp
+/*.jpg
+/*.jpeg

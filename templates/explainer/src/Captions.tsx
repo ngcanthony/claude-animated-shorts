@@ -1,48 +1,13 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { C, T, at, clamp01 } from "./spec";
-import { ANTON, ANTON_CAP, useLook } from "./Look";
 import type { CaptionLine, CaptionWord, Chapter } from "./types";
+import { MeadowCaptions, MeadowHud } from "./meadow/Stage";
 
 // Kinetic caption. The line is laid out for the whole phrase up front (centred), and each word pops in place
 // on its spoken frame: frame 0 = 112 % width / 50 % opacity / 2 px blur, frame 1 = final. Previous words never move.
 // The reference videos caption the hook (first ~15-20 s) and a few payoff beats only; the rest is labels/callouts.
 // pos "bottom" (default): one line at the bottom, shrunk to fit. pos "top": payoff caption at top-centre, up to 2 lines.
-export const Captions: React.FC<{ lines: CaptionLine[] }> = ({ lines }) => {
-  const f = useCurrentFrame();
-  const L = useLook();
-  // the latest line that has started wins (a new chunk replaces the previous one)
-  let line: CaptionLine | undefined;
-  for (const l of lines) if (f >= l.words[0][1] && f < l.out + T.lineOut && (!line || l.words[0][1] >= line.words[0][1])) line = l;
-  if (!line) return null;
-  const fade = f >= line.out ? clamp01(1 - (f - line.out) / T.lineOut) : 1;
-  const top = line.pos === "top";
-  // Anton caps average ~0.43 em per glyph + 0.27 em word gaps; bottom = one line in 75 % W (90 % vertical); top = 2 lines in 70 % W
-  const chars = line.words.reduce((a, [w]) => a + w.length, 0);
-  const em = chars * 0.43 + (line.words.length - 1) * 0.27;
-  const size = Math.min(L.capH / ANTON_CAP, ((top ? 1.4 : L.vertical ? 0.9 : 0.75) * L.W) / em);
-  const pos: React.CSSProperties = top
-    ? { top: 0.1 * L.H, left: "15%", right: "15%", whiteSpace: "normal", lineHeight: 1.12 }
-    : { top: L.capBaseline * L.H - L.capH * 1.17, left: 0, right: 0, whiteSpace: "nowrap", lineHeight: 1 };
-  return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", ...pos, textAlign: "center", opacity: fade, fontFamily: ANTON, fontSize: size, textTransform: "uppercase" }}>
-        {line.words.map(([w, wf, key], i) => {
-          const k = f - wf;
-          const p = k < 0 ? { sx: 1, o: 0, blur: 0 } : at(T.wordPop, k);
-          return (
-            <span key={i} style={{
-              display: "inline-block", marginRight: i < line.words.length - 1 ? size * 0.27 : 0, transform: `scaleX(${p.sx})`, transformOrigin: "left",
-              opacity: p.o, filter: p.blur ? `blur(${p.blur}px)` : undefined, color: key ?? C.white,
-              textShadow: `0 ${2 * L.u}px ${3 * L.u}px #000, 0 0 ${2 * L.u}px #000, 0 0 ${1 * L.u}px #0a0a0c`,
-            }}>{w}</span>
-          );
-        })}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
+// mute: global frame windows [from, to) with no caption (portrait: a title / big number / card is saying the words)
+export const Captions: React.FC<{ lines: CaptionLine[]; mute?: [number, number][] }> = (props) => <MeadowCaptions {...props} />;
 // Words that must not end a caption line (they lean on the next word).
 const FUNCTION_WORDS = new Set(("a an the to of and or but in on at for from by with into onto your my our their his her its "
   + "is are was were be been am it's that this these those if so as than then how what when where which who you're you "
@@ -50,7 +15,20 @@ const FUNCTION_WORDS = new Set(("a an the to of and or but in on at for from by 
 
 const STARTERS = new Set("the a an that which who and but or so because to for with when if then while".split(" "));
 
-export type CaptionRange = [from: number, to: number] | { from: number; to: number; keywords?: Record<string, string>; pos?: "bottom" | "top" };
+export type CaptionRange = [from: number, to: number] | { from: number; to: number; keywords?: Record<string, string>; pos?: "bottom" | "top"; ghost?: boolean };
+
+// Raise the caption lines that start inside [from, to) to baseline y (portrait): for a shot whose highlighted muscle sits
+// in the caption band (59-70 % H), so the words never cover the thing they name (keeper short: the lit stomach).
+export const liftCaptions = (lines: CaptionLine[], windows: { from: number; to: number; y: number }[]): CaptionLine[] =>
+  lines.flatMap((l) => {
+    const w = windows.find((x) => l.words[0][1] >= x.from - 2 && l.words[0][1] < x.to);
+    if (!w) return [l];
+    // a raised line belongs to its shot: it is gone by the cut (2-frame fade), never floating over the next picture.
+    // Words spoken after the cut start their own (normal) line, so none of them is lost.
+    const inside = l.words.filter((x) => x[1] < w.to - 2), after = l.words.filter((x) => x[1] >= w.to - 2);
+    const raised: CaptionLine = { ...l, words: inside, y: w.y, out: Math.min(l.out, w.to - 2) };
+    return after.length ? [raised, { ...l, words: after }] : [raised];
+  });
 
 // Build caption lines from word timings (words.json: [{word, start, end}] in seconds), clause by clause:
 // break at punctuation or at pauses >= pauseFrames; 3-6 words a line (max 7); 1-2 word remainders merge into a
@@ -144,7 +122,7 @@ export const captionsFromWords = (
         const key = c && coloured < 2 ? (coloured++, c) : undefined;
         return [t.clean.toUpperCase(), t.s, key];
       });
-      out.push({ words: ws, out: o, ...("pos" in r && r.pos ? { pos: r.pos } : {}) });
+      out.push({ words: ws, out: o, ...("pos" in r && r.pos ? { pos: r.pos } : {}), ...("ghost" in r && r.ghost ? { ghost: true } : {}) });
     });
   }
   return out;
@@ -152,41 +130,4 @@ export const captionsFromWords = (
 
 // Persistent progress HUD, top-left: done chapters collapse to a number chip with a green check, the active one is a
 // coloured pill with its name (wipes open over 3 frames, 2 frames before the title slam), an open loop shows "?".
-export const Hud: React.FC<{ chapters: Chapter[]; from?: number; openLoop?: boolean }> = ({ chapters, from = 0, openLoop }) => {
-  const f = useCurrentFrame();
-  const L = useLook();
-  if (f < from || !chapters.length) return null;
-  const h = 30 * L.u; // reference HUD row is 45 px tall at 718p including padding
-  const cap = h * 0.5;
-  const active = chapters.reduce((a, c, i) => (f >= c.from - 2 ? i : a), -1);
-  return (
-    <div style={{ position: "absolute", left: 15 * L.u, top: L.hudY * L.H + 14 * L.u * 0.3, display: "flex", gap: 6 * L.u, opacity: clamp01((f - from) / 4) }}>
-      {chapters.map((c, i) => {
-        const chip: React.CSSProperties = { height: h, minWidth: h, borderRadius: h * 0.25, display: "flex", alignItems: "center", justifyContent: "center",
-          fontFamily: ANTON, fontSize: cap / ANTON_CAP, color: C.white, position: "relative" };
-        if (i === active) {
-          const w = at(T.hudWipe, f - (c.from - 2));
-          return (
-            <div key={i} style={{ ...chip, background: c.color, padding: `0 ${h * 0.35}px`, clipPath: `inset(0 ${(1 - w) * 100}% 0 0)`, boxShadow: `0 0 ${10 * L.u}px ${c.color}88`, whiteSpace: "nowrap" }}>
-              {i + 1}&nbsp;&nbsp;{c.label.toUpperCase()}
-            </div>
-          );
-        }
-        if (i < active)
-          return (
-            <div key={i} style={{ ...chip, background: "#1a2233" }}>
-              {i + 1}
-              <div style={{ position: "absolute", right: -h * 0.18, top: -h * 0.18, width: h * 0.42, height: h * 0.42, borderRadius: "50%", background: C.good,
-                fontSize: h * 0.32, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "sans-serif" }}>✓</div>
-            </div>
-          );
-        const mystery = openLoop && i === chapters.length - 1;
-        return (
-          <div key={i} style={{ ...chip, background: "#0d1320", border: `${1.5 * L.u}px solid ${mystery ? C.purple : "#2a3346"}`, color: mystery ? C.purple : "#8890a0" }}>
-            {mystery ? "?" : i + 1}
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+export const Hud: React.FC<{ chapters: Chapter[]; from?: number; until?: number; openLoop?: boolean | "all" }> = (props) => <MeadowHud {...props} />;

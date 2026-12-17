@@ -1,15 +1,10 @@
-// Measured look + timing constants for the dark anatomy-explainer style (see references/explainer/STYLE_BIBLE.md).
+// Measured timing constants from the reference reels (see references/explainer/STYLE_BIBLE.md), plus the semantic
+// colour tokens stories use. Theme.tsx maps every token onto the painted palette (C.good -> Meadow Green, ...).
 // Pixel values were measured at 1276x718; everything here is either a fraction of the frame or scaled by `u` (Look.tsx).
 
 export const FPS = 30;
 
 export const C = {
-  bg: "#000001", // corners/edges of every reference frame
-  glow: ["#18223a", "#0a1326", "#03060e"], // navy radial glow behind the subject, inner -> outer; black by r = 0.33 W
-  ink: "#0a0a10",
-  skin: "#e6e4e8",
-  skinShade: "#c9c7ca",
-  hatch: "#a6a5a9",
   white: "#fcfbfd",
   grey: "#c4c5c8",
   // semantic: the same meaning everywhere (fills, pills, labels, arrows, HUD)
@@ -36,7 +31,7 @@ export const C = {
 };
 
 // One colour per muscle for the whole video (reference consensus: delts front gold / side blue / rear purple,
-// lats blue, forearms teal, abs pink). Fill colours are blended over the drawing with multiply so hatching shows.
+// lats blue, forearms teal, abs pink). On screen they become the painted washes of Theme.tsx MEADOW_MUSCLE.
 export const MUSCLE: Record<string, string> = {
   frontDelt: C.gold,
   sideDelt: C.blue,

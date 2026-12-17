@@ -1,4 +1,5 @@
-# Synthesized instruments for the original march (all own additive / modal synthesis):
+# Synthesized instruments (all own additive / modal synthesis), used by explainer_mix.py for chime, cymbal and brush hits.
+# Written for an earlier story short, so it also has:
 # brass (tuba, after-beat horns, stabs), glockenspiel, vibraphone, music box, fife, human whistle (phrase-level with
 # portamento, scoops, vibrato, breath), field snare (strokes, flams, buzz rolls), clash cymbal, triangle, timpani,
 # warm pad, plucked strings, brushes.

@@ -1,48 +1,14 @@
 import React from "react";
 import { AbsoluteFill, Freeze, Img, OffthreadVideo, Loop, staticFile, useCurrentFrame } from "remotion";
-import { C, MUSCLE, T, at, clamp01, ease } from "./spec";
-import { ANTON, ANTON_CAP, useLook } from "./Look";
+import { T, at, clamp01, ease } from "./spec";
+import { SAFE, useLook } from "./Look";
 import type { Callout, FigureSpec, Focus, Framing, Highlight } from "./types";
-import inkIndex from "../public/ink/ink.json";
-import { RigSvg } from "./rig/Rig";
+import artIndex from "../public/meadow/art.json";
+import { SANS, SANS_CAP, textWidth, useTheme } from "./Theme";
+import { MeadowWash, MeadowCalloutBody } from "./meadow/MFigure";
+import { MeadowGuides } from "./meadow/MGuides";
 
-// ---------------------------------------------------------------------------------------------------------------
-// PLACEHOLDER character: a procedural front-view anatomy figure (viewBox 400x1000, soles at y 940) so the template
-// renders out of the box. Replace it with YOUR OWN illustrated character (kind "image" + per-muscle masks, or kind
-// "video" for looped rep animations). Never trace or copy the reference channel's character.
-// ---------------------------------------------------------------------------------------------------------------
-type Part = { d: string; muscle?: string; hatch?: boolean };
-// left half of the body (viewer's left); mirrored for the right half
-const HALF: Part[] = [
-  { d: "M174,150 Q150,163 118,178 L176,180 Z", muscle: "traps" },
-  { d: "M118,176 Q86,182 79,226 Q80,262 99,282 Q116,242 134,198 Z", muscle: "frontDelt", hatch: true },
-  { d: "M90,190 Q76,205 79,226 Q80,262 99,282 Q92,240 90,190 Z", muscle: "sideDelt" },
-  { d: "M200,184 L134,192 Q112,230 122,262 Q160,284 200,273 Z", muscle: "chest" },
-  { d: "M122,262 Q117,302 141,342 L151,300 Q140,281 122,262 Z", muscle: "lats", hatch: true },
-  { d: "M151,300 Q138,352 149,412 L171,406 L171,286 Q159,284 151,300 Z", muscle: "obliques", hatch: true },
-  { d: "M100,284 Q83,320 89,362 Q104,374 118,362 Q125,320 121,286 Z", muscle: "biceps" },
-  { d: "M98,286 Q78,300 76,334 Q76,356 86,366 Q82,320 100,284 Z", muscle: "triceps", hatch: true },
-  { d: "M86,370 Q68,420 74,470 L97,474 Q111,420 119,366 Z", muscle: "forearms", hatch: true },
-  { d: "M73,474 Q68,500 84,516 Q100,512 98,476 Z" },
-  { d: "M134,560 Q116,642 135,732 L167,742 Q189,652 194,575 Z", muscle: "quads", hatch: true },
-  { d: "M137,742 Q130,752 138,762 L168,762 Q172,750 167,742 Z" },
-  { d: "M138,764 Q123,832 145,902 L169,902 Q178,832 168,764 Z", muscle: "calves", hatch: true },
-  { d: "M145,902 L169,902 L176,938 L132,940 Z" },
-];
-const ABS: Part[] = [285, 325, 365].flatMap((y) => [
-  { d: `M173,${y} h24 v34 q0,4 -4,4 h-16 q-4,0 -4,-4 Z`, muscle: "abs" },
-  { d: `M203,${y} h24 v34 q0,4 -4,4 h-16 q-4,0 -4,-4 Z`, muscle: "abs" },
-]);
-const TORSO = "M174,168 L118,178 L120,262 L148,300 L142,422 L258,422 L252,300 L280,262 L282,178 L226,168 Z";
-const SHORTS = "M142,418 L258,418 L274,562 L208,577 L200,522 L192,577 L126,562 Z";
-// muscle -> y range in the viewBox, for the bottom-up wipe
-const BOX: Record<string, [number, number]> = {
-  traps: [150, 182], frontDelt: [176, 284], sideDelt: [188, 284], chest: [184, 284], lats: [260, 344], obliques: [282, 414],
-  biceps: [282, 376], triceps: [282, 368], forearms: [364, 476], abs: [284, 404], quads: [558, 744], calves: [762, 904],
-};
-
-const [O0, O1, ON] = T.fillOpacity;
-const fillOpacity = (f: number, h: Highlight) => h.opacity ?? O0 + (O1 - O0) * Math.min(1, Math.max(0, f - h.at) / ON);
+// fill wipe: a highlight fills its muscle over T.fillWipe frames and fades in 3 f after `out`
 const fillAmount = (f: number, h: Highlight) => {
   if (f < h.at) return 0;
   let a = at(T.fillWipe, f - h.at);
@@ -50,140 +16,51 @@ const fillAmount = (f: number, h: Highlight) => {
   return a;
 };
 
-const parts = (m: string) => [...HALF, ...ABS].filter((p) => p.muscle === m);
-
-const SvgFigure: React.FC<{ highlights: Highlight[]; f: number }> = ({ highlights, f }) => {
-  const stroke = { stroke: C.ink, strokeWidth: 3, strokeLinejoin: "round" as const };
-  const half = (
-    <>
-      {HALF.map((p, i) => (
-        <path key={i} d={p.d} fill={C.skin} {...stroke} />
-      ))}
-      {HALF.filter((p) => p.hatch).map((p, i) => (
-        <path key={`h${i}`} d={p.d} fill="url(#hatch)" opacity={0.55} />
-      ))}
-    </>
-  );
-  const mirror = (node: React.ReactNode, key: string) => (
-    <g key={key} transform="translate(400,0) scale(-1,1)">{node}</g>
-  );
-  return (
-    <svg viewBox="0 0 400 1000" style={{ height: "100%", overflow: "visible" }}>
-      <defs>
-        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke={C.hatch} strokeWidth="1.2" />
-        </pattern>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="5" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      {/* neck, torso, head */}
-      <path d="M178,128 L222,128 L228,172 L172,172 Z" fill={C.skinShade} {...stroke} />
-      <path d={TORSO} fill={C.skin} {...stroke} />
-      {half}
-      {mirror(half, "m")}
-      {ABS.map((p, i) => (
-        <path key={`a${i}`} d={p.d} fill={C.skin} {...stroke} />
-      ))}
-      <path d="M173,406 L227,406 L214,452 L186,452 Z" fill={C.skin} {...stroke} />
-      <path d={SHORTS} fill={C.shorts} {...stroke} />
-      <path d="M142,418 L258,418 L260,436 L140,436 Z" fill={C.shortsBand} {...stroke} />
-      <ellipse cx="200" cy="80" rx="44" ry="56" fill={C.skin} {...stroke} />
-      <path d="M156,74 Q158,18 202,20 Q246,20 246,74 Q236,48 202,46 Q168,48 156,74 Z" fill={C.hair} {...stroke} />
-      {/* highlights: translucent colour multiplied over the drawing so the hatching stays visible */}
-      {highlights.map((h, i) => {
-        const a = fillAmount(f, h);
-        if (a <= 0) return null;
-        const col = h.color ?? MUSCLE[h.muscle] ?? C.info;
-        const [y0, y1] = BOX[h.muscle] ?? [0, 1000];
-        const ps = parts(h.muscle);
-        const sides = (node: React.ReactNode) =>
-          h.side === "R" ? mirror(node, "r") : h.side === "L" ? node : (<>{node}{h.muscle !== "abs" && mirror(node, "r")}</>);
-        if (h.mode === "trace") {
-          const draw = Math.min(1, (f - h.at) / 10);
-          return (
-            <g key={i} filter="url(#glow)" opacity={a}>
-              {sides(ps.map((p, j) => (
-                <path key={j} d={p.d} fill="none" stroke={col} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} />
-              )))}
-            </g>
-          );
-        }
-        const top = y1 - (y1 - y0) * a;
-        const flash = f - h.at < T.fillFlash ? 1 - (f - h.at) / T.fillFlash : 0;
-        return (
-          <g key={i}>
-            <clipPath id={`clip${i}`}>
-              <rect x="0" y={top} width="400" height={y1 - top + 2} />
-            </clipPath>
-            <g clipPath={`url(#clip${i})`} style={{ mixBlendMode: "multiply" }} opacity={fillOpacity(f, h)}>
-              {sides(ps.map((p, j) => <path key={j} d={p.d} fill={col} />))}
-            </g>
-            {flash > 0 && <circle cx={h.side === "R" ? 300 : 110} cy={y1} r={18} fill="#fff" opacity={flash} filter="url(#glow)" />}
-          </g>
-        );
-      })}
-    </svg>
-  );
-};
-
 // ---------------------------------------------------------------------------------------------------------------
-// Image figures: your own illustration + per-muscle alpha masks, framing presets, glow fills and callouts.
-// Anchors / boxes / bbox come from ink.json (templates/scripts/mask_anchors.py), looked up by src.
+// Image figures: painted character stills + per-muscle alpha masks, framing presets, watercolour fills and callouts.
+// Anchors / boxes / bbox come from public/meadow/art.json (templates/scripts/mask_anchors.py), looked up by src.
 // ---------------------------------------------------------------------------------------------------------------
-type InkEntry = { src: string; aspect?: number; bbox?: number[]; anchors?: Record<string, number[]>; boxes?: Record<string, number[]>; blobs?: Record<string, number[][]> };
-const BY_SRC: Record<string, InkEntry> = Object.fromEntries(
-  Object.values(inkIndex as unknown as Record<string, InkEntry>).map((e) => [e.src, e]),
+type ArtEntry = { src: string; masks?: Record<string, string>; aspect?: number; bbox?: number[]; anchors?: Record<string, number[]>; boxes?: Record<string, number[]>; blobs?: Record<string, number[][]> };
+const BY_SRC: Record<string, ArtEntry> = Object.fromEntries(
+  Object.values(artIndex as unknown as Record<string, ArtEntry>).map((e) => [e.src, e]),
 );
+// art indexed elsewhere can register here so framing / callout anchors resolve by src
+export const registerArt = (index: Record<string, ArtEntry>) => { for (const e of Object.values(index)) if (e?.src) BY_SRC[e.src] = e; };
+export type { ArtEntry };
 type ImgSpec = Extract<FigureSpec, { kind: "image" }>;
 
-// image fills: denser than the svg placeholder (0.85 -> 0.95 multiply) plus a blurred screen-blend glow
+// wash opacity: 0.85 -> 0.95 over 15 f
 const IMG_FILL: [number, number, number] = [0.85, 0.95, 15];
 const imgFillOpacity = (f: number, h: Highlight) => h.opacity ?? IMG_FILL[0] + (IMG_FILL[1] - IMG_FILL[0]) * clamp01((f - h.at) / IMG_FILL[2]);
-const pulseAmt = (f: number, h: Highlight) => {
-  if (!h.pulse || f < h.at) return 0;
-  const k = (f - h.at) % h.pulse;
-  return k < 8 ? 1 - k / 8 : 0;
+type LayerProps = { src: string; masks: Record<string, string>; highlights: Highlight[]; f: number; opacity?: number; blurPx: number };
+// watercolour washes: feathered, granulated, bleeding past the edge, with a breathing glow
+const ImageLayer: React.FC<LayerProps> = (props) => {
+  const th = useTheme();
+  const { src, masks, highlights, f, opacity = 1, blurPx } = props;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity }}>
+      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "fill" }} />
+      {/* masks are drawn as CSS masks, which Remotion does not wait for: load each through <Img> (holds the frame until
+          decoded), or a worker's first frame can paint the wash before its mask exists and flood the whole figure */}
+      {[...new Set(highlights.map((h) => masks[h.muscle]).filter(Boolean))].map((m) => (
+        <Img key={m} src={staticFile(m)} style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
+      ))}
+      {highlights.map((h, i) => {
+        const a = fillAmount(f, h);
+        if (a <= 0 || !masks[h.muscle]) return null;
+        return <MeadowWash key={i} mask={`url(${staticFile(masks[h.muscle])})`} col={th.c(h.color ?? th.muscle(h.muscle))} a={a}
+          op={Math.min(1, imgFillOpacity(f, h))} f={f} h={h} blurPx={blurPx} />;
+      })}
+    </div>
+  );
 };
-
-const maskStyle = (m: string): React.CSSProperties => ({
-  position: "absolute", inset: 0, WebkitMaskImage: m, maskImage: m, WebkitMaskSize: "100% 100%", maskSize: "100% 100%",
-  WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
-});
-
-const ImageLayer: React.FC<{ src: string; masks: Record<string, string>; highlights: Highlight[]; f: number; opacity?: number; blurPx: number }> = ({ src, masks, highlights, f, opacity = 1, blurPx }) => (
-  <div style={{ position: "absolute", inset: 0, opacity }}>
-    <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "fill" }} />
-    {highlights.map((h, i) => {
-      const a = fillAmount(f, h);
-      if (a <= 0 || !masks[h.muscle]) return null;
-      const m = `url(${staticFile(masks[h.muscle])})`;
-      const col = h.color ?? MUSCLE[h.muscle] ?? C.info;
-      const clip = `inset(${(1 - a) * 100}% 0 0 0)`;
-      const p = pulseAmt(f, h);
-      const glow = (h.glow ?? 0.6) * (1 + 0.8 * p) * Math.min(1, a * 1.5);
-      return (
-        <React.Fragment key={i}>
-          <div style={{ ...maskStyle(m), background: col, mixBlendMode: "multiply", opacity: Math.min(1, imgFillOpacity(f, h) + 0.05 * p), clipPath: clip }} />
-          {glow > 0 && (
-            <div style={{ position: "absolute", inset: 0, filter: `blur(${blurPx}px)`, mixBlendMode: "screen", opacity: Math.min(1, glow), clipPath: clip }}>
-              <div style={{ ...maskStyle(m), background: col }} />
-            </div>
-          )}
-        </React.Fragment>
-      );
-    })}
-  </div>
-);
-
 // ---- framing ----
 type FrameState = { frame: Framing; focus?: Focus; focusAt?: [number, number]; zoom?: number };
 type Layout = { hs: number; left: number; top: number; aspect: number }; // image box height / position in screen px
 type LookT = ReturnType<typeof useLook>;
 const SHOULDERS = ["frontDelt", "sideDelt", "rearDelt", "traps"];
 
-const focusPoint = (e: InkEntry | undefined, focus: Focus | undefined, blob?: number): [number, number] | undefined => {
+const focusPoint = (e: ArtEntry | undefined, focus: Focus | undefined, blob?: number): [number, number] | undefined => {
   if (Array.isArray(focus)) return focus;
   if (!focus || !e) return undefined;
   if (blob !== undefined && e.blobs?.[focus]?.[blob]) return e.blobs[focus][blob].slice(0, 2) as [number, number];
@@ -191,7 +68,7 @@ const focusPoint = (e: InkEntry | undefined, focus: Focus | undefined, blob?: nu
   return a ? [a[0], a[1]] : undefined;
 };
 
-const layoutFor = (spec: ImgSpec, e: InkEntry | undefined, st: FrameState, L: LookT): Layout => {
+const layoutFor = (spec: ImgSpec, e: ArtEntry | undefined, st: FrameState, L: LookT): Layout => {
   const { W, H } = L;
   const aspect = spec.aspect ?? e?.aspect ?? 16 / 9;
   const fullHs = (spec.h ?? 0.9) * L.figH * H;
@@ -224,8 +101,12 @@ const layoutFor = (spec: ImgSpec, e: InkEntry | undefined, st: FrameState, L: Lo
     const d = ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length - vt : 0;
     const cu = st.frame === "cu";
     if (d > 0.04) {
-      const ya = cu ? 0.04 : 0.05;
-      const hs = ((1 - ya) * H) / ((cu ? 1.5 : 2.1) * d);
+      const ya = cu ? L.headTop.cu : L.headTop.waist;
+      // landscape: the cut line (hips / mid-chest) is the bottom edge. Portrait: the figure is sized like landscape
+      // and simply runs past the bottom edge (measured: cut at mid-thigh, shoulders ~95-100 % W)
+      let hs = ((L.vertical ? 1 - ya * 0.35 : 1 - ya) * H) / ((cu ? 1.5 : 2.1) * d);
+      // portrait: the drawing's width (shoulders / arms) fills at most ~100 % W (cu 115 %): wider means shrink
+      if (L.vertical) hs = Math.min(hs, ((cu ? 1.15 : 1.0) * W) / Math.max(0.05, (bbox[2] - bbox[0]) * aspect));
       const sx = (st.focusAt?.[0] ?? 0.5) * W;
       out = st.focusAt ? put(hs, sx, st.focusAt[1] * H) : { hs, aspect, left: sx - fp[0] * hs * aspect, top: ya * H - vt * hs };
     } else {
@@ -245,7 +126,7 @@ const lerpL = (a: Layout, b: Layout, t: number): Layout => ({
   hs: a.hs + (b.hs - a.hs) * t, left: a.left + (b.left - a.left) * t, top: a.top + (b.top - a.top) * t, aspect: b.aspect,
 });
 
-const useLayout = (spec: ImgSpec, e: InkEntry | undefined, f: number, L: LookT): Layout => {
+const useLayout = (spec: ImgSpec, e: ArtEntry | undefined, f: number, L: LookT): Layout => {
   let st: FrameState = { frame: spec.frame ?? "full", focus: spec.focus, focusAt: spec.focusAt, zoom: spec.zoom };
   const moves = spec.moves ?? (spec.frameTo || spec.focusTo
     ? [{ at: spec.frameAt ?? 0, frame: spec.frameTo, focus: spec.focusTo, dur: spec.frameDur }] : []);
@@ -282,18 +163,17 @@ const swapState = (spec: ImgSpec, f: number) => {
   return { altO, bump: t < 0 ? 0 : Math.sin(Math.PI * t) };
 };
 
-// ---- callouts: ring (4.5 % H, pops in 3 f, pulses every 30 f) + leader (draws in 3 f) + pill (6.5 % H, grows 4 f) ----
-const RING_POP = [0, 1.25, 1];
-const PILL_GROW = [0.6, 0.88, 0.97, 1.0];
+// ---- callouts: ring (4.5 % H) + leader + tag (6.5 % H); geometry here, drawing in meadow/MFigure.tsx ----
 
-type CalloutGeom = { s: number; x0: number; y0: number; x1: number; y1: number; x2: number; y2: number; pillH: number };
+export type CalloutGeom = { s: number; x0: number; y0: number; x1: number; y1: number; x2: number; y2: number; pillH: number };
 const calloutGeom = (c: Callout, x: number, y: number, body: [number, number], L: LookT, avoid: CalloutGeom[]): CalloutGeom => {
   const bodyX = (body[0] + body[1]) / 2;
   const { W, H } = L;
-  const R = 0.0225 * H, pillH = 0.065 * H, font = (0.032 * H) / ANTON_CAP, pad = pillH * 0.38;
-  const pillW = c.text.length * font * 0.5 + 2 * pad;
+  const R = 0.0225 * H, pillH = 0.065 * H, m = SAFE * Math.min(W, H);
+  // the tag as meadow/MFigure.tsx draws it: Barlow Condensed 800 at cap 3 % H, plus its pointed end
+  const pillW = textWidth(c.text.toUpperCase(), SANS, (0.03 * H) / SANS_CAP, 800) + pillH * 1.25 + 0.01 * W;
   const diag = 0.05 * H, run = 0.04 * W;
-  const fits = (s: number) => { const ex = x + s * (R * 0.7 + diag + run); return s > 0 ? ex + pillW < 0.95 * W : ex - pillW > 0.05 * W; };
+  const fits = (s: number) => { const ex = x + s * (R * 0.7 + diag + run); return s > 0 ? ex + pillW < W - m : ex - pillW > m; };
   let s = c.side === "left" ? -1 : c.side === "right" ? 1 : Math.abs(x - bodyX) < 0.02 * W ? (x < W / 2 ? 1 : -1) : x >= bodyX ? 1 : -1;
   if ((c.side ?? "auto") === "auto" && !fits(s) && fits(-s)) s = -s;
   const up = y - R * 0.7 - diag > 0.1 * H ? -1 : 1; // go down when too close to the top
@@ -316,57 +196,38 @@ const calloutGeom = (c: Callout, x: number, y: number, body: [number, number], L
   let r = run;
   const edge = s > 0 ? body[1] + 0.015 * W : body[0] - 0.015 * W;
   const need = (edge - x1) * s;
-  if (need > r && need <= 0.3 * W && (s > 0 ? edge + pillW < 0.95 * W : edge - pillW > 0.05 * W)) r = need;
-  return { s, x0, y0, x1, y1, x2: x1 + s * r, y2: y1, pillH };
+  if (need > r && need <= 0.3 * W && (s > 0 ? edge + pillW < W - m : edge - pillW > m)) r = need;
+  // last resort: pull the tag back inside the safe area (the leader shortens, the tag never leaves the frame)
+  let x2 = x1 + s * r;
+  if (s > 0 && x2 + pillW > W - m) x2 = W - m - pillW;
+  if (s < 0 && x2 - pillW < m) x2 = m + pillW;
+  const y2 = Math.min(H - m - pillH / 2, Math.max(m + pillH / 2, y1));
+  return { s, x0, y0, x1, y1: y2, x2, y2, pillH };
 };
 
-const CalloutView: React.FC<{ c: Callout; f: number; end: number; x: number; y: number; g: CalloutGeom; L: LookT }> = ({ c, f, end, x, y, g, L }) => {
-  const { W, H } = L;
+type CalloutProps = { c: Callout; f: number; end: number; x: number; y: number; g: CalloutGeom; L: LookT };
+// soft glowing light ring + hand-drawn leader + small parchment tag
+const CalloutView: React.FC<CalloutProps> = (props) => {
+  const th = useTheme();
+  const { c, f, end } = props;
   const k = f - c.at;
   if (k < 0 || f >= end + 4) return null;
-  const fade = f >= end ? 1 - (f - end) / 4 : 1;
-  const col = c.color ?? MUSCLE[c.mask] ?? C.info;
-  const R = 0.0225 * H, sw = 0.005 * H;
-  const { s, x0, y0, x1, y1, x2, y2, pillH } = g;
-  const font = (0.032 * H) / ANTON_CAP, pad = pillH * 0.38;
-  const lead = clamp01((k - 2) / 3); // leader draws over frames 2-5
-  const seg1 = Math.min(1, lead * 2), seg2 = clamp01(lead * 2 - 1);
-  const pulseK = k >= 30 ? (k - 30) % 30 : -1;
-  const ringS = at(RING_POP, k);
-  const glow = `drop-shadow(0 0 ${6 * L.u}px ${col})`;
-  const grow = k >= 5 ? at(PILL_GROW, k - 5) : 0;
-  return (
-    <div style={{ position: "absolute", inset: 0, opacity: fade, pointerEvents: "none" }}>
-      <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: glow }}>
-        <g transform={`translate(${x},${y}) scale(${ringS})`}>
-          <circle r={R - sw / 2} fill="none" stroke={col} strokeWidth={sw} />
-          <circle r={0.004 * H} fill="#0a0a10" stroke={col} strokeWidth={sw * 0.4} />
-        </g>
-        {pulseK >= 0 && pulseK < 12 && (
-          <circle cx={x} cy={y} r={(R - sw / 2) * (1 + 1.2 * ease.outQuad(pulseK / 12))} fill="none" stroke={col} strokeWidth={sw * 0.6} opacity={0.8 * (1 - pulseK / 12)} />
-        )}
-        {seg1 > 0 && <line x1={x0} y1={y0} x2={x0 + (x1 - x0) * seg1} y2={y0 + (y1 - y0) * seg1} stroke={col} strokeWidth={0.003 * H} strokeLinecap="round" />}
-        {seg2 > 0 && <line x1={x1} y1={y1} x2={x1 + (x2 - x1) * seg2} y2={y2} stroke={col} strokeWidth={0.003 * H} strokeLinecap="round" />}
-      </svg>
-      {grow > 0 && (
-        <div style={{
-          position: "absolute", top: y2 - pillH / 2, height: pillH, ...(s > 0 ? { left: x2 } : { right: W - x2 }),
-          transform: `scaleX(${grow})`, transformOrigin: s > 0 ? "left center" : "right center",
-          background: col, borderRadius: pillH / 2, border: `${2 * L.u}px solid #fff`, boxShadow: `0 0 ${12 * L.u}px ${col}`,
-          padding: `0 ${pad}px`, display: "flex", alignItems: "center", whiteSpace: "nowrap",
-          fontFamily: ANTON, fontSize: font, lineHeight: 1, color: "#000", textTransform: "uppercase",
-        }}>{c.text}</div>
-      )}
-    </div>
-  );
+  return <MeadowCalloutBody {...props} k={k} fade={f >= end ? 1 - (f - end) / 4 : 1} col={th.c(c.color ?? th.muscle(c.mask))} />;
 };
-
 // at most 2 callouts at once: the 3rd one ends the oldest
 const calloutEnds = (cs: Callout[]) => {
   const sorted = [...cs].sort((a, b) => a.at - b.at);
   return sorted.map((c, i) => ({ c, end: Math.min(c.at + (c.dur ?? 90), sorted[i + 2]?.at ?? Infinity) }));
 };
 
+// ---- pose flipbook: the current pose, crossfading in over xf frames on top of the one before ----
+const seqLayers = (spec: ImgSpec, f: number) => {
+  const { srcs, at, xf = 4 } = spec.seq!;
+  let k = 0;
+  while (k + 1 < srcs.length && f >= at[k + 1]) k++;
+  const t = k === 0 ? 1 : ease.inOutSine(clamp01((f - at[k]) / xf));
+  return t < 1 ? [{ src: srcs[k - 1], o: 1 }, { src: srcs[k], o: t }] : [{ src: srcs[k], o: 1 }];
+};
 const ImageFigure: React.FC<{ spec: ImgSpec; f: number }> = ({ spec, f }) => {
   const L = useLook();
   const e = BY_SRC[spec.src];
@@ -397,9 +258,12 @@ const ImageFigure: React.FC<{ spec: ImgSpec; f: number }> = ({ spec, f }) => {
   return (
     <AbsoluteFill style={{ transform: s !== 1 ? `translate(${cx}px,${cy}px) scale(${s}) translate(${-cx}px,${-cy}px)` : undefined, transformOrigin: "0 0" }}>
       <div style={{ position: "absolute", left: lay.left, top: lay.top, width: bw, height: lay.hs }}>
+        {spec.seq ? seqLayers(spec, f).map(({ src, o }) => <ImageLayer key={src} src={src} masks={{}} highlights={[]} f={f} opacity={o} blurPx={blurPx} />) : <>
         {altO < 1 && <ImageLayer src={spec.src} masks={spec.masks} highlights={hl} f={f} opacity={1 - altO} blurPx={blurPx} />}
         {spec.alt && altO > 0 && <ImageLayer src={spec.alt.src} masks={spec.alt.masks} highlights={hl} f={f} opacity={altO} blurPx={blurPx} />}
+        </>}
       </div>
+      {spec.guides?.length ? <MeadowGuides guides={spec.guides} f={f} S={(p) => [...toScreen(p)] as [number, number]} L={L} /> : null}
       {(() => {
         const placed: { g: CalloutGeom; end: number; at: number }[] = [];
         return calloutEnds(callouts).map(({ c, end }, i) => {
@@ -429,13 +293,6 @@ export const Figure: React.FC<{ spec: FigureSpec }> = ({ spec }) => {
   return (
     <AbsoluteFill>
       <div style={box}>
-        {spec.kind === "svg" && <SvgFigure highlights={spec.highlights ?? []} f={f} />}
-        {spec.kind === "rig" && (
-          <div style={{ height: "100%", aspectRatio: "0.75", transform: spec.flip ? "scaleX(-1)" : undefined }}>
-            <RigSvg exercise={spec.exercise} palette={spec.palette} repFrames={spec.repFrames} phase={spec.phase} freezeAt={spec.freezeAt}
-              highlights={spec.highlights} showProps={spec.showProps} f={f} />
-          </div>
-        )}
         {spec.kind === "video" && (spec.once ? (
           // play once from `from`, hold the first frame before and the last frame after
           <Freeze frame={Math.max(0, Math.min(f - (spec.from ?? 0), (spec.loopFrames ?? 60) - 1))}>

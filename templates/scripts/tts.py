@@ -24,10 +24,14 @@ Auth (first that works):
   1. GOOGLE_TTS_API_KEY env var (an API key restricted to the Text-to-Speech API), or
   2. Application Default Credentials (`gcloud auth application-default login`), else your gcloud CLI login,
      plus a project with the API enabled: --project, TTS_PROJECT env var, or `gcloud config set project ID`.
+Spend ledger: with env SPEND_LEDGER set, each synthesis request ($0.02) and each Speech-to-Text request ($0.03 per
+started minute) is charged first and refused (exit 3) past SPEND_CAP (spend.py).
 Uses only the Python standard library.
 """
-import argparse, base64, io, json, os, re, subprocess, sys, urllib.error, urllib.request, wave
+import argparse, base64, io, json, math, os, re, subprocess, sys, urllib.error, urllib.request, wave
 from array import array
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spend import charge  # no-op unless env SPEND_LEDGER is set
 
 API = "https://texttospeech.googleapis.com/v1beta1"
 NO_MARKS = ("Chirp", "Journey", "Studio")  # voice families without SSML <mark> support (Studio: SSML ok, no marks)
@@ -213,6 +217,7 @@ def transcribe(samples, sr, lang, project, phrases, bounds, seg_s=50.0):
                        "model": "latest_long", "speechContexts": [{"phrases": phrases[:480], "boost": 8}]},
             "audio": {"content": base64.b64encode(buf.getvalue()).decode()},
         }
+        charge(os.path.basename(sys.argv[0]) or "tts.py", f"speech-to-text {(b - a) / sr:.1f}s", 0.03 * max(1, math.ceil((b - a) / sr / 60)))
         res = call("POST", "/speech:recognize", project, body, base=STT)
         t = lambda x: float(x.rstrip("s")) if x else 0.0
         for r in res.get("results", []):
@@ -335,6 +340,8 @@ def synth_sentences(paras, out, voice, lang, rate, project, profile, para_pause_
         pad = int(0.03 * r)
         return r, a[max(0, int(loud[0] * hop * r) - pad):min(len(a), int((loud[-1] + 1) * hop * r) + pad)]
 
+    for sent in sents:  # one synthesis request per sentence, charged here so a refusal comes before any request
+        charge("tts.py", f"synthesize: {' '.join(sent[0])[:40]}", 0.02)
     with ThreadPoolExecutor(6) as ex:
         clips = list(ex.map(one, sents))
     sr = clips[0][0]
@@ -389,6 +396,7 @@ def synth(paras, out, voice, lang, rate, pitch, project, profile, align=True, pa
             plain = re.sub(r"<[^>]+>", " ", ssml).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
             body["input"] = {"text": " ".join(plain.split())}
             body["audioConfig"].pop("pitch", None)
+        charge("tts.py", f"synthesize: {' '.join(words)[:40]}", 0.02)
         res = call("POST", "/text:synthesize", project, body)
         r, a = wav_samples(base64.b64decode(res["audioContent"]))
         sr = r

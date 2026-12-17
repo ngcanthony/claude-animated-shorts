@@ -1,11 +1,11 @@
 {
-  "name": "anatomy-explainer",
+  "name": "painted-explainer",
   "private": true,
   "scripts": {
     "studio": "remotion studio src/Root.tsx",
-    "still": "remotion still src/Root.tsx Explainer out/still.png",
-    "render": "remotion render src/Root.tsx Explainer out/explainer.mp4",
-    "render:vertical": "remotion render src/Root.tsx ExplainerVertical out/explainer_vertical.mp4"
+    "still": "remotion still src/Root.tsx MeadowDemo out/still.png",
+    "render": "remotion render src/Root.tsx ShouldersHook out/shoulders_hook.mp4",
+    "render:vertical": "remotion render src/Root.tsx ShouldersHookVertical out/shoulders_hook_vertical.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

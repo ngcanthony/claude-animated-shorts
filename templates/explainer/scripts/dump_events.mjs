@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage (from templates/explainer):  node scripts/dump_events.mjs <story> [out.json]
-//   <story> = module name in src/ without "Story.ts": shoulders | plank | bench | inkBench | demo | ...
+//   <story> = module name in src/ without "Story.ts": shouldersHook | gymDayPromo | meadowDemo | ...
 //   The module must export `<story>Story` (the same object src/Root.tsx passes to the composition).
 // Bundles src/<story>Story.ts + scripts/dump_events.ts with esbuild (React/Remotion load fine in Node; Google font
 // loading is stubbed), runs it and writes events.json (default: public/voice-<story>/events.json is NOT assumed;

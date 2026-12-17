@@ -1,0 +1,1472 @@
+[
+{
+"word": "There's",
+"start": 0.01,
+"end": 0.331
+},
+{
+"word": "a",
+"start": 0.331,
+"end": 0.439
+},
+{
+"word": "chest",
+"start": 0.439,
+"end": 0.717
+},
+{
+"word": "exercise",
+"start": 0.717,
+"end": 1.124
+},
+{
+"word": "that,",
+"start": 1.124,
+"end": 1.36
+},
+{
+"word": "in",
+"start": 1.55,
+"end": 1.743
+},
+{
+"word": "one",
+"start": 1.743,
+"end": 1.991
+},
+{
+"word": "study,",
+"start": 1.991,
+"end": 2.35
+},
+{
+"word": "grew",
+"start": 2.68,
+"end": 2.857
+},
+{
+"word": "the",
+"start": 2.857,
+"end": 3.002
+},
+{
+"word": "chest",
+"start": 3.002,
+"end": 3.211
+},
+{
+"word": "as",
+"start": 3.211,
+"end": 3.323
+},
+{
+"word": "much",
+"start": 3.323,
+"end": 3.5
+},
+{
+"word": "as",
+"start": 3.5,
+"end": 3.613
+},
+{
+"word": "a",
+"start": 3.613,
+"end": 3.693
+},
+{
+"word": "light",
+"start": 3.693,
+"end": 3.902
+},
+{
+"word": "bench",
+"start": 3.902,
+"end": 4.111
+},
+{
+"word": "press.",
+"start": 4.111,
+"end": 4.32
+},
+{
+"word": "It",
+"start": 4.42,
+"end": 5.11
+},
+{
+"word": "needs",
+"start": 5.56,
+"end": 5.749
+},
+{
+"word": "no",
+"start": 5.749,
+"end": 5.851
+},
+{
+"word": "bench.",
+"start": 5.851,
+"end": 6.04
+},
+{
+"word": "No",
+"start": 6.14,
+"end": 6.49
+},
+{
+"word": "barbell.",
+"start": 6.71,
+"end": 6.94
+},
+{
+"word": "No",
+"start": 7.03,
+"end": 7.46
+},
+{
+"word": "spotter.",
+"start": 7.77,
+"end": 8.04
+},
+{
+"word": "And",
+"start": 8.13,
+"end": 8.43
+},
+{
+"word": "almost",
+"start": 8.91,
+"end": 9.248
+},
+{
+"word": "nobody",
+"start": 9.248,
+"end": 9.587
+},
+{
+"word": "in",
+"start": 9.587,
+"end": 9.744
+},
+{
+"word": "your",
+"start": 9.744,
+"end": 9.992
+},
+{
+"word": "gym",
+"start": 9.992,
+"end": 10.195
+},
+{
+"word": "takes",
+"start": 10.195,
+"end": 10.489
+},
+{
+"word": "it",
+"start": 10.489,
+"end": 10.646
+},
+{
+"word": "seriously.",
+"start": 10.646,
+"end": 11.12
+},
+{
+"word": "It's",
+"start": 11.63,
+"end": 11.728
+},
+{
+"word": "the",
+"start": 11.728,
+"end": 11.826
+},
+{
+"word": "push-up.",
+"start": 11.826,
+"end": 11.99
+},
+{
+"word": "Before",
+"start": 12.08,
+"end": 12.47
+},
+{
+"word": "you",
+"start": 13.0,
+"end": 13.278
+},
+{
+"word": "scroll,",
+"start": 13.278,
+"end": 13.74
+},
+{
+"word": "here",
+"start": 14.08,
+"end": 14.144
+},
+{
+"word": "are",
+"start": 14.144,
+"end": 14.196
+},
+{
+"word": "four",
+"start": 14.196,
+"end": 14.26
+},
+{
+"word": "reasons",
+"start": 14.45,
+"end": 15.08
+},
+{
+"word": "it's",
+"start": 15.17,
+"end": 15.21
+},
+{
+"word": "the",
+"start": 15.34,
+"end": 15.69
+},
+{
+"word": "dark",
+"start": 15.78,
+"end": 16.035
+},
+{
+"word": "horse",
+"start": 16.035,
+"end": 16.336
+},
+{
+"word": "of",
+"start": 16.336,
+"end": 16.498
+},
+{
+"word": "chest",
+"start": 16.498,
+"end": 16.8
+},
+{
+"word": "training.",
+"start": 16.8,
+"end": 17.24
+},
+{
+"word": "A",
+"start": 17.79,
+"end": 17.896
+},
+{
+"word": "normal",
+"start": 17.896,
+"end": 18.215
+},
+{
+"word": "push-up",
+"start": 18.215,
+"end": 18.533
+},
+{
+"word": "makes",
+"start": 18.533,
+"end": 18.809
+},
+{
+"word": "you",
+"start": 18.809,
+"end": 19.0
+},
+{
+"word": "lift",
+"start": 19.0,
+"end": 19.234
+},
+{
+"word": "about",
+"start": 19.234,
+"end": 19.51
+},
+{
+"word": "two-thirds",
+"start": 19.61,
+"end": 19.88
+},
+{
+"word": "of",
+"start": 19.99,
+"end": 20.157
+},
+{
+"word": "your",
+"start": 20.157,
+"end": 20.42
+},
+{
+"word": "bodyweight.",
+"start": 20.42,
+"end": 20.97
+},
+{
+"word": "Put",
+"start": 21.49,
+"end": 21.642
+},
+{
+"word": "your",
+"start": 21.642,
+"end": 21.828
+},
+{
+"word": "feet",
+"start": 21.828,
+"end": 22.015
+},
+{
+"word": "on",
+"start": 22.015,
+"end": 22.133
+},
+{
+"word": "a",
+"start": 22.133,
+"end": 22.218
+},
+{
+"word": "bench",
+"start": 22.218,
+"end": 22.438
+},
+{
+"word": "and",
+"start": 22.438,
+"end": 22.59
+},
+{
+"word": "it's",
+"start": 22.68,
+"end": 22.914
+},
+{
+"word": "over",
+"start": 22.914,
+"end": 23.201
+},
+{
+"word": "seventy",
+"start": 23.201,
+"end": 23.643
+},
+{
+"word": "percent.",
+"start": 23.643,
+"end": 24.086
+},
+{
+"word": "For",
+"start": 24.086,
+"end": 24.32
+},
+{
+"word": "a",
+"start": 24.85,
+"end": 24.945
+},
+{
+"word": "hundred-seventy-five-pound",
+"start": 24.945,
+"end": 25.875
+},
+{
+"word": "lifter,",
+"start": 25.875,
+"end": 26.16
+},
+{
+"word": "that's",
+"start": 26.25,
+"end": 26.42
+},
+{
+"word": "over",
+"start": 26.58,
+"end": 26.845
+},
+{
+"word": "a",
+"start": 26.845,
+"end": 26.966
+},
+{
+"word": "hundred",
+"start": 26.966,
+"end": 27.376
+},
+{
+"word": "and",
+"start": 27.376,
+"end": 27.593
+},
+{
+"word": "ten",
+"start": 27.593,
+"end": 27.81
+},
+{
+"word": "pounds,",
+"start": 27.91,
+"end": 28.62
+},
+{
+"word": "every",
+"start": 28.88,
+"end": 29.181
+},
+{
+"word": "rep.",
+"start": 29.181,
+"end": 29.39
+},
+{
+"word": "In",
+"start": 29.98,
+"end": 30.14
+},
+{
+"word": "an",
+"start": 30.14,
+"end": 30.301
+},
+{
+"word": "eight-week",
+"start": 30.301,
+"end": 30.782
+},
+{
+"word": "study,",
+"start": 30.782,
+"end": 31.08
+},
+{
+"word": "one",
+"start": 31.33,
+"end": 31.535
+},
+{
+"word": "group",
+"start": 31.535,
+"end": 31.83
+},
+{
+"word": "did",
+"start": 31.93,
+"end": 32.045
+},
+{
+"word": "a",
+"start": 32.045,
+"end": 32.11
+},
+{
+"word": "light",
+"start": 32.11,
+"end": 32.276
+},
+{
+"word": "bench",
+"start": 32.276,
+"end": 32.443
+},
+{
+"word": "press.",
+"start": 32.443,
+"end": 32.61
+},
+{
+"word": "The",
+"start": 32.7,
+"end": 32.99
+},
+{
+"word": "other",
+"start": 33.2,
+"end": 33.679
+},
+{
+"word": "did",
+"start": 33.679,
+"end": 34.01
+},
+{
+"word": "push-ups,",
+"start": 34.1,
+"end": 34.46
+},
+{
+"word": "adjusted",
+"start": 34.56,
+"end": 35.083
+},
+{
+"word": "to",
+"start": 35.083,
+"end": 35.276
+},
+{
+"word": "the",
+"start": 35.276,
+"end": 35.524
+},
+{
+"word": "same",
+"start": 35.524,
+"end": 35.827
+},
+{
+"word": "weight.",
+"start": 35.827,
+"end": 36.24
+},
+{
+"word": "Both",
+"start": 36.38,
+"end": 36.46
+},
+{
+"word": "went",
+"start": 36.73,
+"end": 37.14
+},
+{
+"word": "to",
+"start": 37.25,
+"end": 37.41
+},
+{
+"word": "failure.",
+"start": 37.41,
+"end": 37.8
+},
+{
+"word": "Their",
+"start": 38.62,
+"end": 38.908
+},
+{
+"word": "chests",
+"start": 38.908,
+"end": 39.24
+},
+{
+"word": "grew",
+"start": 39.24,
+"end": 39.483
+},
+{
+"word": "by",
+"start": 39.483,
+"end": 39.638
+},
+{
+"word": "about",
+"start": 39.638,
+"end": 39.926
+},
+{
+"word": "the",
+"start": 39.926,
+"end": 40.125
+},
+{
+"word": "same",
+"start": 40.125,
+"end": 40.368
+},
+{
+"word": "amount.",
+"start": 40.368,
+"end": 40.7
+},
+{
+"word": "Same",
+"start": 40.82,
+"end": 40.87
+},
+{
+"word": "load,",
+"start": 41.12,
+"end": 41.87
+},
+{
+"word": "same",
+"start": 42.03,
+"end": 42.326
+},
+{
+"word": "effort,",
+"start": 42.326,
+"end": 42.73
+},
+{
+"word": "and",
+"start": 42.89,
+"end": 43.06
+},
+{
+"word": "no",
+"start": 43.06,
+"end": 43.192
+},
+{
+"word": "real",
+"start": 43.192,
+"end": 43.399
+},
+{
+"word": "difference",
+"start": 43.399,
+"end": 43.832
+},
+{
+"word": "between",
+"start": 43.832,
+"end": 44.153
+},
+{
+"word": "them.",
+"start": 44.153,
+"end": 44.36
+},
+{
+"word": "The",
+"start": 44.97,
+"end": 45.179
+},
+{
+"word": "catch?",
+"start": 45.179,
+"end": 45.48
+},
+{
+"word": "Push-ups",
+"start": 45.91,
+"end": 46.305
+},
+{
+"word": "keep",
+"start": 46.305,
+"end": 46.56
+},
+{
+"word": "working",
+"start": 46.56,
+"end": 46.955
+},
+{
+"word": "when",
+"start": 46.955,
+"end": 47.21
+},
+{
+"word": "they",
+"start": 47.36,
+"end": 47.487
+},
+{
+"word": "keep",
+"start": 47.487,
+"end": 47.614
+},
+{
+"word": "getting",
+"start": 47.614,
+"end": 47.81
+},
+{
+"word": "harder.",
+"start": 47.94,
+"end": 48.18
+},
+{
+"word": "Already",
+"start": 48.36,
+"end": 48.63
+},
+{
+"word": "strong?",
+"start": 49.19,
+"end": 49.88
+},
+{
+"word": "Add",
+"start": 50.25,
+"end": 50.448
+},
+{
+"word": "a",
+"start": 50.448,
+"end": 50.557
+},
+{
+"word": "backpack",
+"start": 50.557,
+"end": 50.975
+},
+{
+"word": "or",
+"start": 50.975,
+"end": 51.129
+},
+{
+"word": "a",
+"start": 51.129,
+"end": 51.238
+},
+{
+"word": "band.",
+"start": 51.238,
+"end": 51.48
+},
+{
+"word": "The",
+"start": 52.02,
+"end": 52.203
+},
+{
+"word": "hard",
+"start": 52.203,
+"end": 52.426
+},
+{
+"word": "part?",
+"start": 52.426,
+"end": 52.65
+},
+{
+"word": "Remembering",
+"start": 53.15,
+"end": 53.641
+},
+{
+"word": "what",
+"start": 53.641,
+"end": 53.857
+},
+{
+"word": "you",
+"start": 53.857,
+"end": 54.034
+},
+{
+"word": "did",
+"start": 54.034,
+"end": 54.21
+},
+{
+"word": "last",
+"start": 54.21,
+"end": 54.427
+},
+{
+"word": "week.",
+"start": 54.427,
+"end": 54.643
+},
+{
+"word": "So",
+"start": 54.643,
+"end": 54.78
+},
+{
+"word": "I",
+"start": 55.4,
+"end": 55.469
+},
+{
+"word": "built",
+"start": 55.469,
+"end": 55.647
+},
+{
+"word": "an",
+"start": 55.647,
+"end": 55.743
+},
+{
+"word": "app",
+"start": 55.743,
+"end": 55.866
+},
+{
+"word": "for",
+"start": 55.866,
+"end": 55.989
+},
+{
+"word": "that:",
+"start": 55.989,
+"end": 56.14
+},
+{
+"word": "Gym",
+"start": 56.23,
+"end": 56.295
+},
+{
+"word": "Day.",
+"start": 56.295,
+"end": 56.36
+},
+{
+"word": "It's",
+"start": 56.76,
+"end": 56.971
+},
+{
+"word": "free.",
+"start": 56.971,
+"end": 57.23
+},
+{
+"word": "Log",
+"start": 57.68,
+"end": 58.01
+},
+{
+"word": "every",
+"start": 58.43,
+"end": 58.974
+},
+{
+"word": "set,",
+"start": 58.974,
+"end": 59.35
+},
+{
+"word": "and",
+"start": 59.48,
+"end": 59.652
+},
+{
+"word": "it",
+"start": 59.652,
+"end": 59.786
+},
+{
+"word": "shows",
+"start": 59.786,
+"end": 60.035
+},
+{
+"word": "you",
+"start": 60.035,
+"end": 60.207
+},
+{
+"word": "the",
+"start": 60.207,
+"end": 60.379
+},
+{
+"word": "number",
+"start": 60.379,
+"end": 60.666
+},
+{
+"word": "to",
+"start": 60.666,
+"end": 60.8
+},
+{
+"word": "beat.",
+"start": 60.8,
+"end": 61.01
+},
+{
+"word": "Add",
+"start": 61.51,
+"end": 61.703
+},
+{
+"word": "one",
+"start": 61.703,
+"end": 61.897
+},
+{
+"word": "rep,",
+"start": 61.897,
+"end": 62.09
+},
+{
+"word": "and",
+"start": 62.27,
+"end": 62.47
+},
+{
+"word": "watch",
+"start": 62.47,
+"end": 62.759
+},
+{
+"word": "your",
+"start": 62.759,
+"end": 63.003
+},
+{
+"word": "push-ups",
+"start": 63.003,
+"end": 63.381
+},
+{
+"word": "climb,",
+"start": 63.381,
+"end": 63.67
+},
+{
+"word": "week",
+"start": 63.88,
+"end": 64.022
+},
+{
+"word": "after",
+"start": 64.022,
+"end": 64.19
+},
+{
+"word": "week.",
+"start": 64.35,
+"end": 64.77
+},
+{
+"word": "On",
+"start": 65.29,
+"end": 65.452
+},
+{
+"word": "a",
+"start": 65.452,
+"end": 65.568
+},
+{
+"word": "bench,",
+"start": 65.568,
+"end": 65.87
+},
+{
+"word": "your",
+"start": 66.02,
+"end": 66.144
+},
+{
+"word": "shoulder",
+"start": 66.144,
+"end": 66.358
+},
+{
+"word": "blades",
+"start": 66.358,
+"end": 66.526
+},
+{
+"word": "are",
+"start": 66.526,
+"end": 66.627
+},
+{
+"word": "pinned",
+"start": 66.627,
+"end": 66.796
+},
+{
+"word": "back.",
+"start": 66.796,
+"end": 66.92
+},
+{
+"word": "In",
+"start": 67.1,
+"end": 67.59
+},
+{
+"word": "a",
+"start": 67.94,
+"end": 68.07
+},
+{
+"word": "push-up,",
+"start": 68.18,
+"end": 68.45
+},
+{
+"word": "they're",
+"start": 68.62,
+"end": 68.74
+},
+{
+"word": "free",
+"start": 68.86,
+"end": 69.07
+},
+{
+"word": "to",
+"start": 69.07,
+"end": 69.204
+},
+{
+"word": "glide",
+"start": 69.204,
+"end": 69.453
+},
+{
+"word": "around",
+"start": 69.453,
+"end": 69.739
+},
+{
+"word": "your",
+"start": 69.739,
+"end": 69.95
+},
+{
+"word": "ribs,",
+"start": 69.95,
+"end": 70.16
+},
+{
+"word": "moved",
+"start": 70.26,
+"end": 70.27
+},
+{
+"word": "by",
+"start": 70.49,
+"end": 70.711
+},
+{
+"word": "your",
+"start": 70.711,
+"end": 71.059
+},
+{
+"word": "serratus,",
+"start": 71.059,
+"end": 71.66
+},
+{
+"word": "the",
+"start": 71.83,
+"end": 72.005
+},
+{
+"word": "muscle",
+"start": 72.005,
+"end": 72.298
+},
+{
+"word": "along",
+"start": 72.298,
+"end": 72.551
+},
+{
+"word": "your",
+"start": 72.551,
+"end": 72.766
+},
+{
+"word": "ribs",
+"start": 72.766,
+"end": 72.98
+},
+{
+"word": "under",
+"start": 72.98,
+"end": 73.233
+},
+{
+"word": "your",
+"start": 73.233,
+"end": 73.448
+},
+{
+"word": "armpit.",
+"start": 73.448,
+"end": 73.74
+},
+{
+"word": "Put",
+"start": 74.26,
+"end": 74.482
+},
+{
+"word": "your",
+"start": 74.482,
+"end": 74.753
+},
+{
+"word": "hands",
+"start": 74.753,
+"end": 75.074
+},
+{
+"word": "on",
+"start": 75.074,
+"end": 75.246
+},
+{
+"word": "two",
+"start": 75.246,
+"end": 75.468
+},
+{
+"word": "hex",
+"start": 75.468,
+"end": 75.69
+},
+{
+"word": "dumbbells",
+"start": 75.69,
+"end": 76.208
+},
+{
+"word": "or",
+"start": 76.208,
+"end": 76.381
+},
+{
+"word": "push-up",
+"start": 76.381,
+"end": 76.751
+},
+{
+"word": "handles,",
+"start": 76.751,
+"end": 77.17
+},
+{
+"word": "and",
+"start": 77.54,
+"end": 77.73
+},
+{
+"word": "your",
+"start": 77.73,
+"end": 77.963
+},
+{
+"word": "chest",
+"start": 77.963,
+"end": 78.238
+},
+{
+"word": "can",
+"start": 78.238,
+"end": 78.428
+},
+{
+"word": "sink",
+"start": 78.428,
+"end": 78.661
+},
+{
+"word": "lower",
+"start": 78.661,
+"end": 78.936
+},
+{
+"word": "than",
+"start": 78.936,
+"end": 79.168
+},
+{
+"word": "a",
+"start": 79.168,
+"end": 79.274
+},
+{
+"word": "bar",
+"start": 79.274,
+"end": 79.464
+},
+{
+"word": "ever",
+"start": 79.464,
+"end": 79.697
+},
+{
+"word": "lets",
+"start": 79.697,
+"end": 79.93
+},
+{
+"word": "you.",
+"start": 79.93,
+"end": 80.12
+},
+{
+"word": "A",
+"start": 80.55,
+"end": 80.653
+},
+{
+"word": "deeper",
+"start": 80.653,
+"end": 80.961
+},
+{
+"word": "stretch",
+"start": 80.961,
+"end": 81.309
+},
+{
+"word": "may",
+"start": 81.309,
+"end": 81.494
+},
+{
+"word": "help",
+"start": 81.494,
+"end": 81.72
+},
+{
+"word": "growth,",
+"start": 81.81,
+"end": 82.15
+},
+{
+"word": "though",
+"start": 82.3,
+"end": 82.541
+},
+{
+"word": "the",
+"start": 82.541,
+"end": 82.685
+},
+{
+"word": "chest",
+"start": 82.685,
+"end": 82.894
+},
+{
+"word": "research",
+"start": 82.894,
+"end": 83.199
+},
+{
+"word": "is",
+"start": 83.199,
+"end": 83.311
+},
+{
+"word": "still",
+"start": 83.311,
+"end": 83.52
+},
+{
+"word": "thin.",
+"start": 83.62,
+"end": 83.75
+},
+{
+"word": "Add",
+"start": 83.85,
+"end": 84.04
+},
+{
+"word": "depth",
+"start": 84.48,
+"end": 84.99
+},
+{
+"word": "gradually.",
+"start": 85.09,
+"end": 85.56
+},
+{
+"word": "Hands",
+"start": 86.13,
+"end": 86.45
+},
+{
+"word": "just",
+"start": 86.55,
+"end": 86.761
+},
+{
+"word": "outside",
+"start": 86.761,
+"end": 87.087
+},
+{
+"word": "your",
+"start": 87.087,
+"end": 87.298
+},
+{
+"word": "shoulders.",
+"start": 87.298,
+"end": 87.7
+},
+{
+"word": "Elbows",
+"start": 88.18,
+"end": 88.493
+},
+{
+"word": "at",
+"start": 88.493,
+"end": 88.639
+},
+{
+"word": "about",
+"start": 88.639,
+"end": 88.91
+},
+{
+"word": "forty-five",
+"start": 89.04,
+"end": 89.361
+},
+{
+"word": "degrees.",
+"start": 89.361,
+"end": 89.62
+},
+{
+"word": "Body",
+"start": 89.73,
+"end": 89.8
+},
+{
+"word": "in",
+"start": 90.28,
+"end": 90.551
+},
+{
+"word": "one",
+"start": 90.551,
+"end": 90.899
+},
+{
+"word": "straight",
+"start": 90.899,
+"end": 91.634
+},
+{
+"word": "line.",
+"start": 91.634,
+"end": 92.06
+},
+{
+"word": "Lower",
+"start": 92.59,
+"end": 92.803
+},
+{
+"word": "for",
+"start": 92.803,
+"end": 92.95
+},
+{
+"word": "about",
+"start": 93.07,
+"end": 93.149
+},
+{
+"word": "three",
+"start": 93.149,
+"end": 93.227
+},
+{
+"word": "seconds,",
+"start": 93.227,
+"end": 93.33
+},
+{
+"word": "and",
+"start": 93.48,
+"end": 94.27
+},
+{
+"word": "stop",
+"start": 94.49,
+"end": 94.92
+},
+{
+"word": "one",
+"start": 95.02,
+"end": 95.183
+},
+{
+"word": "or",
+"start": 95.183,
+"end": 95.309
+},
+{
+"word": "two",
+"start": 95.309,
+"end": 95.471
+},
+{
+"word": "reps",
+"start": 95.471,
+"end": 95.67
+},
+{
+"word": "before",
+"start": 95.8,
+"end": 96.053
+},
+{
+"word": "failure.",
+"start": 96.053,
+"end": 96.34
+},
+{
+"word": "So",
+"start": 96.87,
+"end": 96.966
+},
+{
+"word": "are",
+"start": 96.966,
+"end": 97.09
+},
+{
+"word": "push-ups",
+"start": 97.59,
+"end": 97.997
+},
+{
+"word": "part",
+"start": 97.997,
+"end": 98.26
+},
+{
+"word": "of",
+"start": 98.39,
+"end": 98.581
+},
+{
+"word": "your",
+"start": 98.581,
+"end": 98.881
+},
+{
+"word": "chest",
+"start": 98.881,
+"end": 99.235
+},
+{
+"word": "day?",
+"start": 99.235,
+"end": 99.48
+}
+]

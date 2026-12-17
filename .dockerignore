@@ -1,0 +1,42 @@
+# Docker build context = repo root (studio/worker/Dockerfile). Implements studio/DESIGN.md §7:
+# private reference material never enters the image.
+.git
+.gitignore
+.dockerignore
+.gcloudignore
+.claude
+**/node_modules
+**/.DS_Store
+**/__pycache__
+**/.env
+**/.env.*
+
+# private reference material
+references/explainer/breakdowns
+references/ghibli
+references/frames
+references/sheets
+references/**/*.mp4
+references/**/*.MP4
+references/**/*.mov
+references/**/*.MOV
+references/**/*.m4v
+references/**/*.webm
+references/**/*.mkv
+references/**/*.avi
+
+# the website and build/render outputs
+studio/web
+studio/worker/dist
+studio/worker/.local-store
+templates/explainer/out
+
+# stray image files at the repo root
+*.png
+*.PNG
+*.webp
+*.WEBP
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG

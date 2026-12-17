@@ -1,0 +1,14 @@
+# Builds the worker image. Run from the REPO ROOT (the build context), e.g. via deploy-worker.sh:
+#   gcloud builds submit . --config studio/infra/cloudbuild.yaml --substitutions=_IMAGE=<image>
+# What gets uploaded is filtered by the root .gcloudignore; the docker build by the root .dockerignore.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
+    args: ["build", "-f", "studio/worker/Dockerfile", "-t", "${_IMAGE}", "."]
+images: ["${_IMAGE}"]
+substitutions:
+  _IMAGE: ""
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+timeout: 3600s
