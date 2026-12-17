@@ -66,7 +66,13 @@ Then post one message (or the upload's initial comment) with:
 
 - `✅ Ready to post` or `⚠️ Needs a look: <reason>`, the title, and the length.
 - The caption in a code block, ready to copy.
-- One line of checks (fact-check ok, edges ok, loudness -14 LUFS, …) and the spend (tools $ from the ledger).
+- One line of checks (fact-check ok, edges ok, loudness -14 LUFS, …).
+- **Cost of this reel**, from the spend ledger (`out-daily/spend.json`), itemized and totalled, e.g.
+  `💰 Cost: ~$1.85 (images 9 × $0.15, narration takes 4 × $0.05, speech checks 3 × $0.03, AI video $0)`.
+  Count every ledger item, retries included. Say these are estimates (the ledger prices are deliberately high), and add:
+  `Claude: runs on your Claude plan usage (not in this total)`. Also give the running total for the month: read the
+  previous `💰` lines this month in the channel, add this reel, and post `Month so far: ~$X across N reels`.
+- For a change request, post the cost of that change the same way (its own ledger: `out-daily/spend-<n>.json`).
 - "To change something, open this session in the Claude app and ask." plus the session link if you have one.
 
 If uploading a file fails, retry once; if it still fails, post the message saying which file is missing and why.
